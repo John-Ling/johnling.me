@@ -60,20 +60,17 @@ export default function Hero() {
 		<motion.div variants={container} initial="hidden" animate="show">
 			<div className="lg:min-h-screen mx-auto w-11/12 lg:w-10/12 2xl:w-8/12 mt-10 mb-10 lg:mb-0 flex items-center ">
 				<div className="flex flex-col lg:w-1/2 mx-auto z-20 lg:-translate-y-40">
-					<div className="text-6xl md:text-[5rem] z-0 text-left font-serif">
+					<div className="text-6xl z-0 text-left font-serif">
 						<motion.h1 variants={item} className="m-0 pb-2 leading-none">
 							<motion.span variants={item} className="m-0 p-0 leading-none">
-								John
-							</motion.span>{" "}
-							<motion.span variants={item} className="text-orange m-0 p-0 leading-none">
-								Ling
+								John Ling
 							</motion.span>
 						</motion.h1>
 					</div>
 					<HeroContactDetails />
 					<div className="text-sm mt-2">
 						<motion.p variants={item} className="text-left">
-							Melbourne-based, full-stack developer with interests in visual design and low-level systems. Currently,
+							Melbourne-based, full-stack developer withinterests in visual design and low-level systems. Currently,
 							I&apos;m building a system to aggregate tech jobs and events in Melbourne.
 						</motion.p>
 						<motion.p variants={item} className="mt-4 text-left">

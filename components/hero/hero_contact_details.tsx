@@ -34,13 +34,13 @@ export default function HeroContactDetails() {
 						href="https://github.com/John-Ling/"
 						target="_blank"
 						rel="noopener noreferrer"
-						className="icon-link flex items-center gap-2 font-mono text-xs"
+						className="icon-link flex items-center gap-2 font-serif text-sm"
 					>
 						GitHub
 					</motion.a>
 				</div>
 
-				<motion.div variants={item} className="border-grey-light border-[0.25px] h-4 ml-2 mr-2" />
+				<motion.div variants={item} className="border-foreground border-[0.12px] h-4 ml-2 mr-2" />
 
 				<div className="hover:text-orange transition-colors">
 					<motion.a
@@ -48,12 +48,12 @@ export default function HeroContactDetails() {
 						href="https://www.linkedin.com/in/john-ling-721721243/"
 						target="_blank"
 						rel="noopener noreferrer"
-						className="icon-link flex items-center gap-2 font-mono text-xs"
+						className="icon-link flex items-center gap-2 font-serif text-sm"
 					>
 						LinkedIn
 					</motion.a>
 				</div>
-				<motion.div variants={item} className="border-grey-light border-[0.25px] h-4 ml-2 mr-2" />
+				<motion.div variants={item} className="border-foreground border-[0.12px] h-4 ml-2 mr-2" />
 
 				<div className="hover:text-orange transition-colors">
 					<motion.a
@@ -61,7 +61,7 @@ export default function HeroContactDetails() {
 						href="https://drive.google.com/file/d/1xodmO2pz3MbT2dL2JpKiwFI51_W9tg6Z/view?usp=sharing"
 						target="_blank"
 						rel="noopener noreferrer"
-						className="icon-link flex items-center gap-2 font-mono text-xs"
+						className="icon-link flex items-center gap-2 font-serif text-sm"
 					>
 						Resume
 					</motion.a>

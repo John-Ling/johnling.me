@@ -40,7 +40,7 @@ export default function Navbar() {
 	return (
 		<div className="overflow-hidden max-w-[1920px]">
 			<motion.nav
-				className={`max-w-[1920px] mx-auto justify-end md:justify-center items-center transition-all duration-10  z-50 m-0 p-0 font-mono
+				className={`max-w-[1920px] mx-auto justify-end md:justify-center items-center transition-all duration-10  z-50 m-0 p-0 font-serif
         ${open ? "bg-grey-normal" : "bg-opacity-0 "}  flex flex-row`}
 			>
 				{/* mobile hamburger menu */}
@@ -137,7 +137,7 @@ function NavbarMenu({ links, activeLink, on_click, on_about_click }: NavMenuProp
 					<motion.li key={link.name} className="p-2" variants={item}>
 						<Link
 							onClick={link.target === "/#about" ? on_about_click : on_click}
-							className={`no-underline navlink text-sm  hover:text-orange transition-colors w-screen md:w-auto ${link.target === activeLink ? "font-bold text-orange" : ""}`}
+							className={`no-underline navlink text-sm  transition-colors w-screen md:w-auto ${link.target === activeLink ? "" : ""}`}
 							aria-current={link.target === activeLink ? "page" : undefined}
 							href={link.target}
 						>
@@ -167,7 +167,7 @@ function MobileMenu({ links, activeLink, on_click, on_about_click }: NavMenuProp
 									<Link
 										href={link.target}
 										onClick={link.target === "/#about" ? on_about_click : on_click}
-										className={`text-7xl no-underline font-bold  ${link.target === activeLink ? " text-orange" : ""}`}
+										className={`text-7xl no-underline font-serif font-bold  ${link.target === activeLink ? " " : ""}`}
 										aria-current={link.target === activeLink ? "page" : undefined}
 									>
 										{link.name.toUpperCase()}

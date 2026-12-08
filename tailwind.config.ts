@@ -10,11 +10,12 @@ const config: Config = {
 	darkMode: "selector",
 	theme: {
 		extend: {},
-		colors: {
-			cream: "#fffff1",
-			white: "#bfbfbf",
+		colours: {
+			background: "#FAFAFA",
+			foreground: "#000000",
+
 			"muted-white": "#B0B0B0",
-			orange: "#A16347",
+			orange: "#c5571c",
 			"orange-light": "#fd7202",
 			indigo: {
 				light: "#1d1e29",

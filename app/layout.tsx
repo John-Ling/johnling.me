@@ -25,7 +25,7 @@ export default async function RootLayout({
 	return (
 		<html lang="en" className={`${meslo.variable} ${fira.variable} ${serif.variable} antialiased`}>
 			<head>
-				<link rel="preload" as="image" href="images/background.png" fetchPriority="high" />
+				{/* <link rel="preload" as="image" href="images/background.png" fetchPriority="high" /> */}
 				<link
 					rel="stylesheet"
 					type="text/css"

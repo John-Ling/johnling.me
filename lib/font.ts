@@ -25,9 +25,14 @@ export const meslo = localFont({
 export const serif = localFont({
 	src: [
 		{
-			path: "../public/fonts/DMSerifDisplay-Regular.ttf",
+			path: "../public/fonts/times.ttf",
 			weight: "400",
 			style: "normal",
+		},
+		{
+			path: "../public/fonts/Tinos-Bold.ttf",
+			weight: "700",
+			style: "bold",
 		},
 	],
 	variable: "--font-serif",
