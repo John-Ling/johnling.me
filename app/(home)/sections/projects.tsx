@@ -5,8 +5,7 @@ import { breakpointSmall } from "@/hooks/useMediaQuery";
 import ProjectListCard from "@/components/projects/project_list_card";
 import ProjectModal from "@/components/projects/project_modal";
 import { projects } from "@/lib/projects";
-import useProjectModal from "@/hooks/useProjectModal";
-
+import { useProjectModal } from "@/hooks";
 export default function Projects() {
 	const { selectedProject, modalOpened, onProjectSelect, onClose } = useProjectModal();
 

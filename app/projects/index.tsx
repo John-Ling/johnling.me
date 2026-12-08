@@ -3,7 +3,7 @@ import { AnimatePresence, motion, stagger } from "framer-motion";
 import { projects } from "../../lib/projects";
 import ProjectListCard from "@/components/projects/project_list_card";
 import ProjectModal from "@/components/projects/project_modal";
-import useProjectModal from "@/hooks/useProjectModal";
+import { useProjectModal } from "@/hooks";
 import { Project } from "@/types/projects/project";
 import { useEffect, useState } from "react";
 

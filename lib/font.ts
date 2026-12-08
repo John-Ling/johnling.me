@@ -3,22 +3,12 @@ import localFont from "next/font/local";
 export const meslo = localFont({
 	src: [
 		{
-			path: "../public/fonts/meslolgs_nf_regular.woff2",
+			path: "../public/fonts/LibertinusMono-Regular.ttf",
 			weight: "400",
 			style: "normal",
-		},
-		{
-			path: "../public/fonts/meslolgs_nf_bold.woff2",
-			weight: "700",
-			style: "normal",
-		},
-		{
-			path: "../public/fonts/meslolgs_nf_italic.woff2",
-			weight: "400",
-			style: "italic",
 		},
 	],
-	variable: "--font-meslo",
+	variable: "--font-mono",
 	fallback: ["monospace", "arial"],
 });
 
@@ -30,7 +20,7 @@ export const serif = localFont({
 			style: "normal",
 		},
 		{
-			path: "../public/fonts/Tinos-Bold.ttf",
+			path: "../public/fonts/TimesNewRoman-Bold.ttf",
 			weight: "700",
 			style: "bold",
 		},

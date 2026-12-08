@@ -11,7 +11,7 @@ const config: Config = {
 	theme: {
 		extend: {},
 		colours: {
-			background: "#FAFAFA",
+			background: "#FFFFFF",
 			foreground: "#000000",
 
 			"muted-white": "#B0B0B0",
@@ -74,7 +74,7 @@ const config: Config = {
 			scanlines: "scanlines 10s linear infinite",
 		},
 		fontFamily: {
-			mono: ["var(--font-meslo)"],
+			mono: ["var(--font-mono)"],
 			serif: ["var(--font-serif)"],
 			sans: ["var(--font-fira)"],
 		},

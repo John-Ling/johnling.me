@@ -1,5 +1,5 @@
 import { bapple_init, bapple_next_frame } from "@/components/ascii-display/animations";
-import useAsciiAnimation from "./useAsciiAnimation";
+import { useAsciiAnimation } from "./useAsciiAnimation";
 import { RefObject, useEffect, useState } from "react";
 import { CanvasSize } from "@/types/hero/CanvasSize";
 
@@ -8,7 +8,7 @@ import { CanvasSize } from "@/types/hero/CanvasSize";
  * @param audioRef
  * @returns
  */
-export default function useBadApple(audioRef: RefObject<HTMLAudioElement | null>) {
+export function useBadApple(audioRef: RefObject<HTMLAudioElement | null>) {
 	const [canvasSize, setCanvasSize] = useState<CanvasSize | null>(null);
 	const [playing, setPlaying] = useState<boolean>(false);
 	const [loaded, setLoaded] = useState<boolean>(false);

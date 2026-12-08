@@ -1,11 +1,9 @@
-import Hero from "./(home)/hero/hero";
-import HomeSections from "./(home)/sections";
+import Hero from "./(home)/hero/Hero";
 
 export default function Home() {
 	return (
 		<div className="max-w-[1920px]">
 			<Hero />
-			<HomeSections />
 		</div>
 	);
 }

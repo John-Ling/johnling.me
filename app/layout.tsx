@@ -1,9 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
-import Footer from "@/components/shared/footer";
 import Navbar from "@/components/shared/navbar";
 import type { Metadata, Viewport } from "next";
 import { fira, meslo, serif } from "@/lib/font";
-import { getUpdatedOn } from "@/lib/updated";
 import "/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -21,7 +19,6 @@ export default async function RootLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	const updatedOn = await getUpdatedOn();
 	return (
 		<html lang="en" className={`${meslo.variable} ${fira.variable} ${serif.variable} antialiased`}>
 			<head>
@@ -38,7 +35,6 @@ export default async function RootLayout({
 					{children}
 					<Analytics />
 				</main>
-				<Footer updatedOn={updatedOn} />
 			</body>
 		</html>
 	);

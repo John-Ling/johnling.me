@@ -60,31 +60,25 @@ interface LorenzPoint {
 	char: string;
 }
 
-const randomFromIntervals = (min: number, max: number) => {
-	return Math.floor(Math.random() * (max - min + 1) + min);
-};
-
-// add some noise initial conditions for unique patterns
-
 const sigma = 10;
-
-// magic number is derived from the fact that
-// butterfly pattern is formed from p > 24.74
-const rho = 28 + randomFromIntervals(-1, 1);
+const rho = 29;
 const beta = 8 / 3;
 const dt = 0.01;
 
+// console.log(rho);
 let lorenzPoints: LorenzPoint[] = [];
-let lorenzPointCount = 0;
 const lorenzChars = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+let tilt = 0.25;
+let t = 1000;
+
+const WARP_STEP = 0.01;
+const WARP_MAX = 0.3;
+const WARP_MIN = 0.2;
 
 export function lorenz_init(width: number, height: number) {
 	lorenzPoints = [{ x: 0.1, y: 0, z: 0, char: lorenzChars[lorenzChars.length - 1] }];
-	lorenzPointCount = 1;
 
-	// Decrease startup time be pre-generating points
-
-	for (let i = 0; i < 20; i++) {
+	for (let i = 0; i < 1000; i++) {
 		render_next_lorenz_point();
 	}
 
@@ -113,8 +107,12 @@ function render_next_lorenz_point() {
 		z: currentPoint.z + dz,
 		char: lorenzChars[lorenzChars.length - 1],
 	});
-	lorenzPointCount++;
+	t += WARP_STEP;
 }
+
+// bounds x within -19.5 and 19.5
+// y within -27 and 27
+// Attractor will be this many characters in dimensions
 
 export function lorenz_next_frame(framebuffer: string[][], width: number, height: number) {
 	render_next_lorenz_point();
@@ -126,30 +124,31 @@ export function lorenz_next_frame(framebuffer: string[][], width: number, height
 		}
 	}
 
-	if (lorenzPointCount >= 1000) {
-		lorenzPoints.shift();
-	}
+	// if (lorenzPoints.length >= 3000) {
+	// 	lorenzPoints.shift();
+	// }
 
-	lorenzPoints.forEach((point, index) => {
-		const scale = 5;
+	// magic number for scaling
+	// console.log(width, height)
+	const scale = (width * height) / 5396;
+	// console.log("Scale ", scale)
+	lorenzPoints.forEach((point, i) => {
 		const offsetX = width / 2;
-		const offsetY = height;
-
+		const offsetY = height / 2;
 		const xp = Math.floor(point.x * scale + offsetX);
-		const yp = Math.floor(-point.z * scale * 0.3 + offsetY);
+		const yp = Math.floor(-point.y * scale * tilt + offsetY);
 
 		if (xp >= 0 && xp < width && yp >= 0 && yp < height) {
-			const charIndex = Math.floor((index / lorenzPointCount) * lorenzChars.length);
-			const renderChar = lorenzChars[Math.min(charIndex, lorenzChars.length - 1)];
+			const renderChar = lorenzChars[Math.floor((i / lorenzPoints.length) * lorenzChars.length)];
 			framebuffer[yp][xp] = renderChar;
 		}
 	});
 
+	// tilt = WARP_MIN + (WARP_MAX - WARP_MIN) * ((Math.sin(t) + 1) / 2)
 	return framebuffer;
 }
 
 export function lorenz_cleanup() {
 	lorenzPoints = [];
-	lorenzPointCount = 0;
 	return;
 }

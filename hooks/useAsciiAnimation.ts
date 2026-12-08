@@ -25,8 +25,8 @@ export type AsciiAnimationProps = StandardAnimationProps | BadAppleProps;
 /**
  * Hook for creating the canvas used by an ascii display component
  */
-export default function useAsciiAnimation(props: AsciiAnimationProps) {
-	const ANIMATION_SPEED = props.animationSpeed ?? 20;
+export function useAsciiAnimation(props: AsciiAnimationProps) {
+	const ANIMATION_SPEED = props.animationSpeed ?? 30;
 	const animationRequestID = useRef<number>(0);
 
 	const [framebuffer, setFramebuffer] = useState<Canvas>(

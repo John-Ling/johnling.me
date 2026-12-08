@@ -6,7 +6,7 @@ interface AsciiDisplayProps {
 	fontSize?: number; // measured in rem
 }
 
-export default function AsciiDisplay({ framebuffer, fontSize }: AsciiDisplayProps) {
+export function AsciiDisplay({ framebuffer, fontSize }: AsciiDisplayProps) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
 	useEffect(() => {
@@ -19,7 +19,7 @@ export default function AsciiDisplay({ framebuffer, fontSize }: AsciiDisplayProp
 			return;
 		}
 
-		const fontSizeInPixels = fontSize * 16; // 16 = 1rem
+		const fontSizeInPixels = fontSize * 16;
 		const dpr = window.devicePixelRatio || 1;
 
 		const characterWidth = fontSizeInPixels * 0.6; // 0.6 = monospace aspect ratio
@@ -27,7 +27,7 @@ export default function AsciiDisplay({ framebuffer, fontSize }: AsciiDisplayProp
 		const canvasWidth = characterWidth * framebuffer[0].length;
 		const canvasHeight = characterHeight * framebuffer.length;
 
-		const fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-meslo") || "monospace";
+		const fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-mono") || "monospace";
 
 		const render = () => {
 			const ctx = canvas.getContext("2d");
@@ -37,13 +37,13 @@ export default function AsciiDisplay({ framebuffer, fontSize }: AsciiDisplayProp
 
 			// Reassigning width resets the bitmap and transform, so re-running
 			// render() after the webfont loads redraws cleanly.
-			canvas.width = canvasWidth * dpr;
-			canvas.height = canvasHeight * dpr;
-			canvas.style.width = `${canvasWidth}px`;
-			canvas.style.height = `${canvasHeight}px`;
+			canvas.width = Math.min(window.innerWidth, canvasWidth * dpr);
+			canvas.height = Math.min(window.innerHeight, canvasHeight * dpr);
+			canvas.style.width = `${Math.min(window.innerWidth, canvasWidth)}px`;
+			canvas.style.height = `${Math.min(window.innerHeight, canvasHeight)}px`;
 
 			ctx.scale(dpr, dpr);
-			ctx.fillStyle = "#575757";
+			ctx.fillStyle = "#000000";
 			ctx.font = `${fontSizeInPixels}px ${fontFamily}`;
 
 			for (let i = 0; i < framebuffer.length; i++) {

@@ -1,7 +1,7 @@
 import { Project } from "@/types/projects/project";
 import { useEffect, useState } from "react";
 
-export default function useProjectModal() {
+export function useProjectModal() {
 	const [selectedProject, setSelectedProject] = useState<Project | undefined>(undefined);
 	const [modalOpened, setModalOpened] = useState<boolean>(false);
 

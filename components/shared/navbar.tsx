@@ -1,4 +1,5 @@
 "use client";
+
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import MenuIcon from "@mui/icons-material/Menu";
@@ -13,10 +14,10 @@ interface NavLink {
 
 export default function Navbar() {
 	const links: NavLink[] = [
-		{ name: "HOME", target: "/" },
-		{ name: "ABOUT", target: "#about" },
-		{ name: "PROJECTS", target: "/projects" },
-		{ name: "BLOG", target: "/blog" },
+		{ name: "Home", target: "/" },
+		{ name: "About", target: "#about" },
+		{ name: "Projects", target: "/projects" },
+		{ name: "Blog", target: "/blog" },
 	];
 
 	// status of mobile menu

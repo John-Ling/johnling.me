@@ -14,14 +14,14 @@ export function init_size(): CanvasSize {
 		return { width: 65, height: 20, fontSize: 1 } as CanvasSize;
 	}
 
-	const fontSize = 0.825;
+	const fontSize = 0.6;
 	const fontSizeInPixels = fontSize * 16; // 16 = 1rem
 	const characterWidth = fontSizeInPixels * 0.6; // 0.6 = monospace aspect ratio
 	const characterHeight = fontSizeInPixels + 3;
 
 	return {
 		width: Math.floor(window.innerWidth / characterWidth),
-		height: Math.floor(window.innerHeight / characterHeight) + 17,
+		height: Math.floor(window.innerHeight / characterHeight),
 		fontSize: fontSize,
 	};
 }

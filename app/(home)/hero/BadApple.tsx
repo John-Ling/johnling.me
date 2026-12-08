@@ -1,5 +1,5 @@
-import AsciiDisplay from "@/components/ascii-display/ascii_display";
-import useBadApple from "@/hooks/useBadApple";
+import { AsciiDisplay } from "@/components/ascii-display";
+import { useBadApple } from "@/hooks";
 import { useRef } from "react";
 
 export default function BadApple() {
