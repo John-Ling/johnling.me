@@ -41,7 +41,7 @@ export function Navbar() {
 	return (
 		<div className="overflow-hidden max-w-[1920px]">
 			<nav
-				className={`max-w-[1920px] mx-auto justify-end md:justify-center items-center transition-all duration-10  z-50 m-0 p-0 font-serif
+				className={`mx-auto w-11/12 flex justify-end lg:justify-center transition-all duration-10  z-50 m-0 p-0 font-serif
         ${open ? "bg-grey-normal" : "bg-opacity-0 "}  flex flex-row`}
 			>
 				{/* mobile hamburger menu */}
@@ -50,7 +50,7 @@ export function Navbar() {
 				</button>
 
 				{/* desktop menu */}
-				<div className={`hidden invisible mt-4 md:flex md:visible z-40`}>
+				<div className={`hidden invisible mt-4 md:flex md:visible z-40 w-1/2`}>
 					<NavbarMenu
 						links={links}
 						activeLink={path}
@@ -117,7 +117,7 @@ function NavbarMenu({ links, activeLink, on_click, on_about_click }: NavMenuProp
 					<motion.li key={link.name} className="p-2" variants={item}>
 						<Link
 							onClick={link.target === "/#about" ? on_about_click : on_click}
-							className={`no-underline navlink text-sm  transition-colors w-screen md:w-auto ${link.target === activeLink ? "" : ""}`}
+							className={`no-underline navlink transition-colors w-screen md:w-auto ${link.target === activeLink ? "" : ""}`}
 							aria-current={link.target === activeLink ? "page" : undefined}
 							href={link.target}
 						>
