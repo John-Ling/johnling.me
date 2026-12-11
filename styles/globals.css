@@ -25,7 +25,7 @@ body {
 	color: black;
 	position: relative;
 	background-color: theme("colours.background");
-	font-size: var(--font-serif);
+	font-family: var(--font-serif);
 }
 
 /* body::before {
@@ -73,11 +73,6 @@ body {
 img {
 	border: solid 3px theme("colours.grey.light");
 	border-radius: 8px;
-}
-
-h2 {
-	/* font-weight: 800; */
-	font-family: var(--font-serif);
 }
 
 p {

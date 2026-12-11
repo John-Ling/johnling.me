@@ -1,6 +1,6 @@
 import localFont from "next/font/local";
 
-export const meslo = localFont({
+export const mono = localFont({
 	src: [
 		{
 			path: "../public/fonts/LibertinusMono-Regular.ttf",
@@ -9,47 +9,21 @@ export const meslo = localFont({
 		},
 	],
 	variable: "--font-mono",
-	fallback: ["monospace", "arial"],
+	fallback: ["monospace"],
 });
 
 export const serif = localFont({
 	src: [
 		{
-			path: "../public/fonts/times.ttf",
+			path: "../public/fonts/Tinos-Regular.ttf",
 			weight: "400",
 			style: "normal",
 		},
 		{
-			path: "../public/fonts/TimesNewRoman-Bold.ttf",
+			path: "../public/fonts/Tinos-Bold.ttf",
 			weight: "700",
 			style: "bold",
 		},
 	],
 	variable: "--font-serif",
-});
-
-export const fira = localFont({
-	src: [
-		{
-			path: "../public/fonts/FiraSans-Regular.ttf",
-			weight: "400",
-			style: "normal",
-		},
-		{
-			path: "../public/fonts/FiraSans-Bold.ttf",
-			weight: "700",
-			style: "normal",
-		},
-		{
-			path: "../public/fonts/FiraSans-BoldItalic.ttf",
-			weight: "700",
-			style: "italic",
-		},
-		{
-			path: "../public/fonts/FiraSans-Italic.ttf",
-			weight: "400",
-			style: "italic",
-		},
-	],
-	variable: "--font-fira",
 });

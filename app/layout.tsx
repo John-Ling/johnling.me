@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { Navbar } from "@/components/shared";
 import type { Metadata, Viewport } from "next";
-import { fira, meslo, serif } from "@/lib/font";
+import { mono, serif } from "@/lib/font";
 import "/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default async function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" className={`${meslo.variable} ${fira.variable} ${serif.variable} antialiased`}>
+		<html lang="en" className={`${mono.variable} ${serif.variable} antialiased`}>
 			<head>
 				{/* <link rel="preload" as="image" href="images/background.png" fetchPriority="high" /> */}
 				<link
