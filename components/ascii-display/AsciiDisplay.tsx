@@ -37,10 +37,10 @@ export function AsciiDisplay({ framebuffer, fontSize }: AsciiDisplayProps) {
 
 			// Reassigning width resets the bitmap and transform, so re-running
 			// render() after the webfont loads redraws cleanly.
-			canvas.width = Math.min(window.innerWidth, canvasWidth * dpr);
-			canvas.height = Math.min(window.innerHeight, canvasHeight * dpr);
-			canvas.style.width = `${Math.min(window.innerWidth, canvasWidth)}px`;
-			canvas.style.height = `${Math.min(window.innerHeight, canvasHeight)}px`;
+			canvas.width = canvasWidth * dpr;
+			canvas.height = canvasHeight * dpr;
+			canvas.style.width = `${canvasWidth}px`;
+			canvas.style.height = `${canvasHeight}px`;
 
 			ctx.scale(dpr, dpr);
 			ctx.fillStyle = "#000000";

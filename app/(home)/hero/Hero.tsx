@@ -45,13 +45,13 @@ export default function Hero() {
 			return { width: 65, height: 20, fontSize: 1 } as CanvasSize;
 		}
 
-		let fontSize = 0.6;
+		let fontSize = 0.2;
 		if (isMobile) {
-			fontSize = 0.4;
+			fontSize = 0.22;
 		}
 
 		if (isTablet) {
-			fontSize = 0.4;
+			fontSize = 0.5;
 		}
 
 		if (isDesktop) {
@@ -74,15 +74,6 @@ export default function Hero() {
 		setRendered(true);
 	}, []);
 
-	useEffect(() => {
-		const resizeCanvas = () => setCanvasSize(initSize());
-		window.addEventListener("resize", resizeCanvas);
-
-		return () => {
-			window.removeEventListener("resize", resizeCanvas);
-		};
-	}, []);
-
 	const { framebuffer: lorenzFramebuffer } = useAsciiAnimation({
 		type: "standard",
 		size: canvasSize,
@@ -98,7 +89,7 @@ export default function Hero() {
 	return (
 		<>
 			<div>
-				<div className="mx-auto w-11/12 mt-10 mb-10 lg:mb-0 flex items-center justify-center">
+				<div className="mx-auto h-[85vh]  w-11/12 mt-10 mb-10 lg:mb-0 flex justify-center">
 					<div className="flex flex-col lg:w-1/2 z-20 ">
 						<div className="text-6xl z-0 text-left font-serif">
 							<h1 className="m-0 pb-2 leading-none ">
@@ -106,7 +97,7 @@ export default function Hero() {
 							</h1>
 						</div>
 						<HeroContactDetails />
-						<div className="text-sm mt-2 max-w-md">
+						<div className="text-sm mt-auto md:mt-2 max-w-md ">
 							<p className="text-left">
 								Melbourne-based, full-stack developer with interests in visual design and low-level systems. Currently,
 								I&apos;m building a system to aggregate tech jobs and events in Melbourne.

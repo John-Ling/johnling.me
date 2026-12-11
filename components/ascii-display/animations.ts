@@ -130,7 +130,8 @@ export function lorenz_next_frame(framebuffer: string[][], width: number, height
 
 	// magic number for scaling
 	// console.log(width, height)
-	const scale = (width * height) / 5396;
+	// const scale = (width * height) / 5396;
+	const scale = 4;
 	// console.log("Scale ", scale)
 	lorenzPoints.forEach((point, i) => {
 		const offsetX = width / 2;
