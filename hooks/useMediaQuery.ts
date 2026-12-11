@@ -33,7 +33,7 @@ export function useMediaQuery(query: string) {
 	return matchesQuery;
 }
 
-export const breakpointSmall = () => useMediaQuery("(width >= 40rem)");
+export const breakpointSmall = () => useMediaQuery("(width < 48rem) ");
 export const breakpointMedium = () => useMediaQuery("(width >= 48rem)");
 export const breakpointLarge = () => useMediaQuery("(width >= 64rem)");
 export const breakpointLargeX = () => useMediaQuery("(width >= 80rem)");
