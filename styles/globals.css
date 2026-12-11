@@ -86,6 +86,10 @@ p {
 	line-height: 1.25rem;
 }
 
+.font-bold {
+	color: theme("colours.foreground-muted");
+}
+
 .font-mono,
 .font-meslo {
 	letter-spacing: -0.05em;

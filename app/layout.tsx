@@ -1,5 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
-import Navbar from "@/components/shared/navbar";
+import { Navbar } from "@/components/shared";
 import type { Metadata, Viewport } from "next";
 import { fira, meslo, serif } from "@/lib/font";
 import "/styles/globals.css";

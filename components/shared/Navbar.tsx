@@ -12,7 +12,7 @@ interface NavLink {
 	target: string;
 }
 
-export default function Navbar() {
+export function Navbar() {
 	const links: NavLink[] = [
 		{ name: "Home", target: "/" },
 		{ name: "About", target: "#about" },
@@ -40,20 +40,14 @@ export default function Navbar() {
 
 	return (
 		<div className="overflow-hidden max-w-[1920px]">
-			<motion.nav
+			<nav
 				className={`max-w-[1920px] mx-auto justify-end md:justify-center items-center transition-all duration-10  z-50 m-0 p-0 font-serif
         ${open ? "bg-grey-normal" : "bg-opacity-0 "}  flex flex-row`}
 			>
 				{/* mobile hamburger menu */}
-				<motion.button
-					initial={{ opacity: 0, transform: "translateY(8px)" }}
-					animate={{ opacity: 1, transform: "translateY(0px)" }}
-					transition={{ delay: 0.3 }}
-					className="md:hidden p-2 z-50"
-					onClick={() => setOpen(!open)}
-				>
+				<button className="md:hidden p-2 z-50" onClick={() => setOpen(!open)}>
 					<MenuIcon className="active:text-muted-white" />
-				</motion.button>
+				</button>
 
 				{/* desktop menu */}
 				<div className={`hidden invisible mt-4 md:flex md:visible z-40`}>
@@ -85,20 +79,10 @@ export default function Navbar() {
 						</AnimatePresence>
 					</div>
 				</div>
-			</motion.nav>
+			</nav>
 		</div>
 	);
 }
-
-const desktopContainer = {
-	hidden: { opacity: 0 },
-	show: {
-		opacity: 1,
-		transition: {
-			delayChildren: stagger(0.1),
-		},
-	},
-};
 
 const mobileContainer = {
 	hidden: { opacity: 0 },
@@ -127,12 +111,7 @@ interface NavMenuProps {
 
 function NavbarMenu({ links, activeLink, on_click, on_about_click }: NavMenuProps) {
 	return (
-		<motion.ul
-			variants={desktopContainer}
-			initial="hidden"
-			animate="show"
-			className="flex flex-col md:flex-row gap-x-2 gap-y-2 md:gap-x-6 align-middle md:mr-10"
-		>
+		<ul className="flex flex-col md:flex-row gap-x-2 gap-y-2 md:gap-x-6 align-middle md:mr-10">
 			{links.map((link) => {
 				return (
 					<motion.li key={link.name} className="p-2" variants={item}>
@@ -147,13 +126,13 @@ function NavbarMenu({ links, activeLink, on_click, on_about_click }: NavMenuProp
 					</motion.li>
 				);
 			})}
-		</motion.ul>
+		</ul>
 	);
 }
 
 function MobileMenu({ links, activeLink, on_click, on_about_click }: NavMenuProps) {
 	return (
-		<div className="fixed top-0 w-full min-h-screen z-30 font-serif">
+		<div className="fixed top-0 w-full min-h-screen z-30 font-serif bg-white">
 			<motion.div className="flex" variants={mobileContainer} initial="hidden" animate="show" exit="exit">
 				<div className="z-40 w-full">
 					<div className="flex w-full justify-end">
@@ -168,7 +147,7 @@ function MobileMenu({ links, activeLink, on_click, on_about_click }: NavMenuProp
 									<Link
 										href={link.target}
 										onClick={link.target === "/#about" ? on_about_click : on_click}
-										className={`text-7xl no-underline font-serif font-bold  ${link.target === activeLink ? " " : ""}`}
+										className={`text-6xl no-underline font-bold  ${link.target === activeLink ? " " : ""}`}
 										aria-current={link.target === activeLink ? "page" : undefined}
 									>
 										{link.name.toUpperCase()}

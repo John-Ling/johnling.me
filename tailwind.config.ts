@@ -13,7 +13,7 @@ const config: Config = {
 		colours: {
 			background: "#FFFFFF",
 			foreground: "#000000",
-
+			"foreground-muted": "#222222",
 			"muted-white": "#B0B0B0",
 			orange: "#c5571c",
 			"orange-light": "#fd7202",
