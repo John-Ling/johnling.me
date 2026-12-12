@@ -3,19 +3,20 @@ import Image from "next/image";
 
 interface Props {
 	project: Project;
-	on_select: (project: Project) => void;
+	onSelect: (project: Project) => void;
+	border: boolean;
 }
 
-export function ProjectCard({ project, on_select }: Props) {
+export function ProjectCard({ project, onSelect, border = false }: Props) {
 	const maxTagCount = 3;
 	const projectFolder = `/images/projects/${project.imageFolder}/0.png`;
 
 	const on_click = () => {
-		on_select(project);
+		onSelect(project);
 	};
 
 	return (
-		<div className="bg-background border border-border p-3 h-90 max-w-md">
+		<div className="bg-background border border-dotted border-border p-3 h-90 max-w-md">
 			<h2 onClick={on_click} className={`text-lg mb-2 mt-2 select-none`}>
 				{project.title}
 			</h2>
@@ -23,14 +24,14 @@ export function ProjectCard({ project, on_select }: Props) {
 			{project.imageFolder === null ? (
 				<p>{project.description}</p> // if no image exists just render text
 			) : (
-				<div className="overflow-hidden border border-border">
+				<div className={`overflow-hidden ${border ? "border-border border" : ""}`}>
 					<Image
 						className="transition-all duration-500 hover:scale-105 hover:cursor-pointer border-0 rounded-none aspect-video object-cover"
 						alt="Project image"
 						src={projectFolder}
 						width={1920}
 						height={1080}
-						quality={65}
+						quality={80}
 						onClick={on_click}
 					/>
 				</div>

@@ -43,6 +43,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 		};
 	}, []);
 
+	const requiresBorder = (title: string) => {
+		return title.toLowerCase() === "internship project: workflow builder";
+	};
+
 	return (
 		<dialog
 			ref={dialogRef}
@@ -57,7 +61,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 				initial={{ opacity: 0 }}
 				animate={{ opacity: 1 }}
 				exit={{ opacity: 0 }}
-				className="fixed inset-0  bg-[#000000] bg-opacity-80"
+				className="fixed inset-0  bg-[#000000] bg-opacity-40"
 				onMouseDown={onClose}
 			/>
 			<div className="flex min-h-full justify-center p-4 z-40 text-foreground">
@@ -72,7 +76,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 						RET
 					</button>
 					<div className="lg:px-20 mx-auto">
-						<div className="max-w-5xl flex items-center justify-center my-4">
+						<div
+							className={`max-w-5xl flex items-center justify-center my-4 ${requiresBorder(project.title) ? "border border-border" : ""}`}
+						>
 							<Image src={projectFolder} width={1920} height={1080} alt="Project image" />
 						</div>
 						<div className="flex flex-col w-full md:w-3/4 mx-auto">

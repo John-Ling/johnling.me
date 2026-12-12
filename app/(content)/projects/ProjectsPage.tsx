@@ -9,6 +9,10 @@ import { Project } from "@/types/projects/project";
 export default function ProjectsPage() {
 	const { selectedProject, modalOpened, onProjectSelect, onClose } = useProjectModal();
 
+	const requiresBorder = (title: string) => {
+		return title.toLowerCase() === "internship project: workflow builder";
+	};
+
 	return (
 		<>
 			<AnimatePresence>
@@ -18,7 +22,9 @@ export default function ProjectsPage() {
 			<h1 className="text-5xl font-serif mb-10">My Projects</h1>
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-5 pb-11">
 				{projects.map((project: Project, i: number) => {
-					return <ProjectCard key={i} project={project} on_select={onProjectSelect} />;
+					return (
+						<ProjectCard key={i} project={project} border={requiresBorder(project.title)} onSelect={onProjectSelect} />
+					);
 				})}
 			</div>
 		</>
