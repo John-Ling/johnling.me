@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { AnimatePresence, motion, stagger } from "framer-motion";
 
@@ -13,28 +13,13 @@ interface NavLink {
 export function Navbar() {
 	const links: NavLink[] = [
 		{ name: "Home", target: "/" },
-		{ name: "About", target: "#about" },
+		{ name: "About", target: "/about" },
 		{ name: "Projects", target: "/projects" },
 		{ name: "Blog", target: "/blog" },
 	];
 
-	// status of mobile menu
-	const [open, setOpen] = useState<boolean>(false);
-
+	const [mobileOpen, setMobileOpen] = useState<boolean>(false);
 	const path: string = "/" + usePathname().split("/")[1];
-	const router = useRouter();
-
-	const handleAboutClick = () => {
-		setOpen(false);
-		if (window.location.pathname === "/") {
-			document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-		} else {
-			router.push("/");
-			window.setTimeout(() => {
-				document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-			}, 50);
-		}
-	};
 
 	return (
 		<div className="overflow-hidden max-w-[1920px]">
@@ -43,19 +28,14 @@ export function Navbar() {
         flex-row`}
 			>
 				{/* mobile hamburger menu */}
-				<button className="md:hidden p-2 z-50" onClick={() => setOpen(!open)}>
+				<button className="md:hidden p-2 z-50" onClick={() => setMobileOpen(!mobileOpen)}>
 					JMP
 					{/* <MenuIcon className="active:text-muted-white" /> */}
 				</button>
 
 				{/* desktop menu */}
 				<div className={`hidden invisible mt-4 md:flex md:visible z-40 w-1/2`}>
-					<NavbarMenu
-						links={links}
-						activeLink={path}
-						on_click={() => setOpen(false)}
-						on_about_click={handleAboutClick}
-					/>
+					<NavbarMenu links={links} activeLink={path} onClick={() => setMobileOpen(false)} />
 				</div>
 
 				{/* mobile menu */}
@@ -64,17 +44,10 @@ export function Navbar() {
           ease-in-out duration-300 z-50`}
 				>
 					<div
-						className={`transition-all ease-in-out z-50  ${open ? "duration-300 opacity-100" : " duration-300 opacity-0 invisible"}`}
+						className={`transition-all ease-in-out z-50  ${mobileOpen ? "duration-300 opacity-100" : " duration-300 opacity-0 invisible"}`}
 					>
 						<AnimatePresence>
-							{open && (
-								<MobileMenu
-									links={links}
-									activeLink={path}
-									on_click={() => setOpen(false)}
-									on_about_click={handleAboutClick}
-								/>
-							)}
+							{mobileOpen && <MobileMenu links={links} activeLink={path} onClick={() => setMobileOpen(false)} />}
 						</AnimatePresence>
 					</div>
 				</div>
@@ -104,19 +77,18 @@ const item = {
 interface NavMenuProps {
 	links: NavLink[];
 	activeLink: string;
-	on_click: () => void;
-	on_about_click: () => void;
+	onClick: () => void;
 }
 
-function NavbarMenu({ links, activeLink, on_click, on_about_click }: NavMenuProps) {
+function NavbarMenu({ links, activeLink, onClick }: NavMenuProps) {
 	return (
 		<ul className="flex flex-col md:flex-row gap-x-2 gap-y-2 md:gap-x-6 align-middle md:mr-10">
 			{links.map((link) => {
 				return (
 					<motion.li key={link.name} className="p-2" variants={item}>
 						<Link
-							onClick={link.target === "/#about" ? on_about_click : on_click}
-							className={`no-underline navlink transition-colors w-screen md:w-auto ${link.target === activeLink ? "" : ""}`}
+							onClick={onClick}
+							className="no-underline navlink transition-colors w-screen md:w-auto"
 							aria-current={link.target === activeLink ? "page" : undefined}
 							href={link.target}
 						>
@@ -129,13 +101,13 @@ function NavbarMenu({ links, activeLink, on_click, on_about_click }: NavMenuProp
 	);
 }
 
-function MobileMenu({ links, activeLink, on_click, on_about_click }: NavMenuProps) {
+function MobileMenu({ links, activeLink, onClick }: NavMenuProps) {
 	return (
 		<div className="fixed top-0 w-full min-h-screen z-30 font-serif bg-background">
 			<motion.div className="flex" variants={mobileContainer} initial="hidden" animate="show" exit="exit">
 				<div className="z-40 w-full">
 					<div className="flex w-full justify-end">
-						<button onClick={on_click} className="p-2">
+						<button onClick={onClick} className="p-2">
 							RET
 						</button>
 					</div>
@@ -145,8 +117,8 @@ function MobileMenu({ links, activeLink, on_click, on_about_click }: NavMenuProp
 								<motion.li key={link.name} className="mb-3 mt-3" variants={item}>
 									<Link
 										href={link.target}
-										onClick={link.target === "/#about" ? on_about_click : on_click}
-										className={`text-6xl no-underline ${link.target === activeLink ? " " : ""}`}
+										onClick={onClick}
+										className="text-6xl no-underline"
 										aria-current={link.target === activeLink ? "page" : undefined}
 									>
 										{`.${link.name.toLowerCase()}`}
