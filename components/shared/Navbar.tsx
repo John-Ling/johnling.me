@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import MenuIcon from "@mui/icons-material/Menu";
-import CloseIcon from "@mui/icons-material/Close";
 import Link from "next/link";
 import { AnimatePresence, motion, stagger } from "framer-motion";
 
@@ -46,7 +44,8 @@ export function Navbar() {
 			>
 				{/* mobile hamburger menu */}
 				<button className="md:hidden p-2 z-50" onClick={() => setOpen(!open)}>
-					<MenuIcon className="active:text-muted-white" />
+					JMP
+					{/* <MenuIcon className="active:text-muted-white" /> */}
 				</button>
 
 				{/* desktop menu */}
@@ -137,7 +136,8 @@ function MobileMenu({ links, activeLink, on_click, on_about_click }: NavMenuProp
 				<div className="z-40 w-full">
 					<div className="flex w-full justify-end">
 						<button onClick={on_click} className="p-2">
-							<CloseIcon className="active:text-muted-white" />
+							RET
+							{/* <CloseIcon className="active:text-muted-white" /> */}
 						</button>
 					</div>
 					<ul className="p-5">
@@ -147,7 +147,7 @@ function MobileMenu({ links, activeLink, on_click, on_about_click }: NavMenuProp
 									<Link
 										href={link.target}
 										onClick={link.target === "/#about" ? on_about_click : on_click}
-										className={`text-6xl no-underline font-bold  ${link.target === activeLink ? " " : ""}`}
+										className={`text-6xl no-underline ${link.target === activeLink ? " " : ""}`}
 										aria-current={link.target === activeLink ? "page" : undefined}
 									>
 										{link.name.toUpperCase()}

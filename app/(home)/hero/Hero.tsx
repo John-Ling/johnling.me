@@ -36,10 +36,6 @@ export default function Hero() {
 	const isTablet = breakpointMedium();
 	const isDesktop = breakpointLarge();
 
-	console.log("mobile ", isMobile);
-	console.log("tablet ", isTablet);
-	console.log("desktop ", isDesktop);
-
 	const initSize = () => {
 		if (typeof window === "undefined") {
 			return { width: 65, height: 20, fontSize: 1 } as CanvasSize;
@@ -89,9 +85,9 @@ export default function Hero() {
 	return (
 		<>
 			<div>
-				<div className="mx-auto h-[85vh]  w-11/12 mt-10 mb-10 lg:mb-0 flex justify-center">
+				<div className="mx-auto h-[88vh]  w-11/12 mt-10 mb-10 lg:mb-0 flex justify-center">
 					<div className="flex flex-col lg:w-1/2 z-20 ">
-						<div className="text-6xl z-0 text-left font-serif">
+						<div className="text-4xl md:text-6xl z-0 text-left font-serif">
 							<h1 className="m-0 pb-2 leading-none ">
 								John <span className="">Ling</span>
 							</h1>
