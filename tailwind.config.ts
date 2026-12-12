@@ -10,7 +10,7 @@ const config: Config = {
 	darkMode: "selector",
 	theme: {
 		extend: {},
-		colours: {
+		colors: {
 			background: "#FFFFFF",
 			foreground: "#000000",
 			"foreground-muted": "#222222",

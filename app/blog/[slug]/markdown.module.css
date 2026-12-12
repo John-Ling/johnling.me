@@ -51,23 +51,23 @@
 }
 
 .markdown em {
-	color: theme("colours.muted-white");
+	color: theme("colors.muted-white");
 }
 
 .markdown table {
-	border: solid 1px theme("colours.muted-white");
-	background-color: theme("colours.grey.normal");
+	border: solid 1px theme("colors.muted-white");
+	background-color: theme("colors.grey.normal");
 }
 
 .markdown table thead {
-	border: solid 1px theme("colours.muted-white");
+	border: solid 1px theme("colors.muted-white");
 }
 
 .markdown td {
 	padding-left: 1rem;
 	padding-right: 1rem;
-	border-left: solid 1px theme("colours.muted-white");
-	border-right: solid 1px theme("colours.muted-white");
+	border-left: solid 1px theme("colors.muted-white");
+	border-right: solid 1px theme("colors.muted-white");
 }
 
 .markdown :not(pre) > code {
@@ -89,7 +89,7 @@
 }
 
 .markdown code .hljs {
-	color: theme("colours.foreground") !important;
+	color: theme("colors.foreground") !important;
 	font-size: 1rem !important;
 }
 
@@ -107,7 +107,7 @@
 	width: fit-content;
 	min-width: calc(100% + 3px);
 	height: 2px;
-	background: theme("colours.orange");
+	background: theme("colors.orange");
 	opacity: 1;
 	transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }

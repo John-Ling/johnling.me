@@ -24,7 +24,7 @@
 body {
 	color: black;
 	position: relative;
-	background-color: theme("colours.background");
+	background-color: theme("colors.background");
 	font-family: var(--font-serif);
 }
 
@@ -61,7 +61,7 @@ body {
 	width: fit-content;
 	min-width: calc(100% + 3px);
 	height: 2px;
-	background: theme("colours.orange");
+	background: theme("colors.orange");
 	opacity: 1;
 	transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -71,7 +71,7 @@ body {
 }
 
 img {
-	border: solid 3px theme("colours.grey.light");
+	border: solid 3px theme("colors.grey.light");
 	border-radius: 8px;
 }
 
