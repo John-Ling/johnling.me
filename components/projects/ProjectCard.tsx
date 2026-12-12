@@ -1,20 +1,13 @@
 import { Project } from "@/types/projects/project";
 import Image from "next/image";
 
-interface ProjectListCardProps {
+interface Props {
 	project: Project;
-	position: number;
-	cols: number;
 	on_select: (project: Project) => void;
 }
 
-export default function ProjectListCard({ project, position, cols, on_select }: ProjectListCardProps) {
+export function ProjectCard({ project, on_select }: Props) {
 	const maxTagCount = 3;
-	const colours: string[] = ["text-blue", "text-red"];
-
-	const col = position % cols;
-	const row = Math.floor(position / cols);
-	const colourClass: string = colours[(row + col) % colours.length];
 	const projectFolder = `/images/projects/${project.imageFolder}/0.png`;
 
 	const on_click = () => {
@@ -22,15 +15,15 @@ export default function ProjectListCard({ project, position, cols, on_select }: 
 	};
 
 	return (
-		<div className="bg-grey-card border-2 rounded-lg border-grey-light p-3 h-90">
-			<h2 onClick={on_click} className={`text-sm mb-2 mt-2 select-none ${colourClass}`}>
+		<div className="bg-background border  border-border p-3 h-90 max-w-md">
+			<h2 onClick={on_click} className={`mb-2 mt-2 select-none`}>
 				{project.title}
 			</h2>
-			<h3 className="text-xs mb-4 font-mono text-muted-white">{project.shortDescription}</h3>
+			<h3 className="text-sm mb-4 text-foreground-muted">{project.shortDescription}</h3>
 			{project.imageFolder === null ? (
 				<p>{project.description}</p> // if no image exists just render text
 			) : (
-				<div className="overflow-hidden border-2 rounded-lg border-grey-light">
+				<div className="overflow-hidden border border-border">
 					<Image
 						className="transition-all duration-500 hover:scale-105 hover:cursor-pointer border-0 rounded-none aspect-video object-cover"
 						alt="Project image"
@@ -42,12 +35,12 @@ export default function ProjectListCard({ project, position, cols, on_select }: 
 					/>
 				</div>
 			)}
-			<ul className="flex flex-wrap mt-1 mb-2 font-mono">
+			<ul className="flex flex-wrap mt-1 mb-2 font-sans select-none">
 				{project.tags.map((tag: string, index) => {
 					if (index < maxTagCount) {
 						return (
 							<li key={tag} className="pt-1 pr-1 text-xs">
-								<span className="bg-grey-light border-1 pl-1 pr-1 pointer-events-none rounded-sm">{tag}</span>
+								<span className="bg-neutral border-1 p-1 pointer-events-none rounded-sm ">{tag}</span>
 							</li>
 						);
 					} else if (index === maxTagCount) {

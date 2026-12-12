@@ -71,8 +71,7 @@ body {
 }
 
 img {
-	border: solid 3px theme("colors.grey.light");
-	border-radius: 8px;
+	border: solid 1px theme("colors.border");
 }
 
 p {

@@ -27,7 +27,7 @@ export function AsciiDisplay({ framebuffer, fontSize }: AsciiDisplayProps) {
 		const canvasWidth = characterWidth * framebuffer[0].length;
 		const canvasHeight = characterHeight * framebuffer.length;
 
-		const fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-mono") || "monospace";
+		const fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-mono-ascii") || "monospace";
 
 		const render = () => {
 			const ctx = canvas.getContext("2d");

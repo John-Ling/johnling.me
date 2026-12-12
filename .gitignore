@@ -47,3 +47,4 @@ public/frames.txt
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.reasonix/

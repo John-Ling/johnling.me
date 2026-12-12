@@ -2,8 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { breakpointSmall } from "@/hooks/useMediaQuery";
-import ProjectListCard from "@/components/projects/project_list_card";
-import ProjectModal from "@/components/projects/project_modal";
+import ProjectListCard from "@/components/projects/ProjectCard";
+import ProjectModal from "@/components/projects/ProjectModal";
 import { projects } from "@/lib/projects";
 import { useProjectModal } from "@/hooks";
 export default function Projects() {

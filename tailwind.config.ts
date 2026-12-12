@@ -13,8 +13,10 @@ const config: Config = {
 		colors: {
 			background: "#FFFFFF",
 			foreground: "#000000",
-			"foreground-muted": "#222222",
-			"muted-white": "#B0B0B0",
+			"foreground-muted": "#494949",
+			border: "#B0B0B0",
+			neutral: "#eaeaea",
+
 			orange: "#c5571c",
 			"orange-light": "#fd7202",
 			indigo: {
@@ -74,9 +76,10 @@ const config: Config = {
 			scanlines: "scanlines 10s linear infinite",
 		},
 		fontFamily: {
+			ascii: ["var(--font-mono-ascii)"],
 			mono: ["var(--font-mono)"],
 			serif: ["var(--font-serif)"],
-			sans: ["var(--font-fira)"],
+			sans: ["var(--font-sans-serif)"],
 		},
 	},
 	plugins: [],

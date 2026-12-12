@@ -1,5 +1,4 @@
-import ProjectsPage from "@/app/projects";
-
+import ProjectsPage from ".";
 export default function Page() {
 	return <ProjectsPage />;
 }

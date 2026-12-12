@@ -1,12 +1,12 @@
 import { Analytics } from "@vercel/analytics/next";
 import { Navbar } from "@/components/shared";
 import type { Metadata, Viewport } from "next";
-import { mono, serif } from "@/lib/font";
+import { monoAscii, mono, serif, sansSerif } from "@/lib/font";
 import "/styles/globals.css";
 
 export const metadata: Metadata = {
 	title: "John Ling",
-	description: "John Ling website",
+	description: "John Ling's Website",
 };
 
 export const viewport: Viewport = {
@@ -20,7 +20,10 @@ export default async function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" className={`${mono.variable} ${serif.variable} antialiased`}>
+		<html
+			lang="en"
+			className={`${monoAscii.variable} ${mono.variable} ${serif.variable} ${sansSerif.variable} antialiased`}
+		>
 			<head>
 				{/* <link rel="preload" as="image" href="images/background.png" fetchPriority="high" /> */}
 				<link
@@ -31,7 +34,7 @@ export default async function RootLayout({
 			</head>
 			<body className="overflow-x-hidden">
 				<Navbar />
-				<main>
+				<main className="max-w-[1920px]">
 					{children}
 					<Analytics />
 				</main>

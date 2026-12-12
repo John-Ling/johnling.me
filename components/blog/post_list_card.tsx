@@ -19,7 +19,7 @@ export function PostListCard({ post, position, noColour = false }: PostListCardP
 			.join(" ")
 			.replace(/[.,!?;:\\s]+$/, "") + "...";
 
-	const colourClass: string = noColour ? "text-white" : colours[position % colours.length];
+	const colourClass: string = noColour ? "text-white" : colours[position % colorslength];
 
 	return (
 		<div className="p-3 md:p-5  bg-grey-card border-2 border-grey-light rounded-lg flex flex-col justify-between items-start">
