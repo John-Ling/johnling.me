@@ -15,7 +15,7 @@ export default function ProjectsPage() {
 				{modalOpened && selectedProject !== undefined && <ProjectModal project={selectedProject} onClose={onClose} />}
 			</AnimatePresence>
 			<title>Projects</title>
-			<h1 className="text-5xl font-serif mb-10">My Projects :D</h1>
+			<h1 className="text-5xl font-serif mb-10">My Projects</h1>
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-5 pb-11">
 				{projects.map((project: Project, i: number) => {
 					return <ProjectCard key={i} project={project} on_select={onProjectSelect} />;

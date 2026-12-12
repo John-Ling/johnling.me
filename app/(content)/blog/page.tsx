@@ -1,5 +1,4 @@
-import BlogPage from "@/app/blog";
-
+import BlogPage from "./BlogPage";
 export default function Page() {
 	return <BlogPage />;
 }

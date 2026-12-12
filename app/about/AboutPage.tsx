@@ -3,10 +3,11 @@ import myself_vertical from "@/public/images/homepage/myself.jpg";
 import nixie from "@/public/images/homepage/nixie.png";
 import peking from "@/public/images/homepage/peking.jpg";
 import study from "@/public/images/homepage/study.jpg";
+import { Align } from "@/components/shared";
 
 export function AboutPage() {
 	return (
-		<>
+		<Align>
 			<h1 className="text-5xl font-serif mb-4">About Me</h1>
 			<p className="max-w-md">
 				In 2026, I graduated with a degree in Computer Science from the University of Melbourne. I built this website
@@ -15,11 +16,11 @@ export function AboutPage() {
 			</p>
 			<p className="max-w-md mt-4">
 				Beyond programming (biggest hobby), I like cooking, Linux ricing and I&apos;m getting into retro photography
-				with my 3DS
+				with my 3DS.
 			</p>
 			<div className="lg:row-span-2 max-w-md mt-10 mb-10">
 				{/* Desktop Layout */}
-				<div className="hidden lg:grid grid-cols-3 grid-rows-2 gap-3">
+				<div className="hidden lg:grid grid-cols-3 grid-rows-2 gap-1">
 					<div className="relative overflow-hidden col-span-2">
 						<Image src={myself_vertical} className="h-auto z-30" priority alt="Picture of the creator of the website" />
 					</div>
@@ -59,6 +60,6 @@ export function AboutPage() {
 					<Image src={myself_vertical} className="block lg:hidden" alt="Picture of the creator of the website" />
 				</div>
 			</div>
-		</>
+		</Align>
 	);
 }

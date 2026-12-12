@@ -70,10 +70,6 @@ body {
 	opacity: 0;
 }
 
-img {
-	border: solid 1px theme("colors.border");
-}
-
 p {
 	font-family: var(--font-serif);
 	font-size: 1rem;

@@ -85,8 +85,8 @@ export default function Hero() {
 	return (
 		<>
 			<div>
-				<div className="mx-auto h-[88vh]  w-11/12 mt-10 mb-10 lg:mb-0 flex justify-center">
-					<div className="flex flex-col lg:w-1/2 z-20 ">
+				<div className="mx-auto h-[80vh]  w-11/12 mt-10 mb-10 lg:mb-0 flex justify-center">
+					<div className="flex flex-col lg:w-1/2 z-20 pl-2 ">
 						<div className="text-4xl md:text-6xl z-0 text-left font-serif">
 							<h1 className="m-0 pb-2 leading-none ">
 								John <span className="">Ling</span>
