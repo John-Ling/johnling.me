@@ -40,7 +40,7 @@ export function Navbar() {
 		<div className="overflow-hidden max-w-[1920px]">
 			<nav
 				className={`mx-auto w-11/12 flex justify-end lg:justify-center transition-all duration-10  z-50 m-0 p-0 font-serif
-        ${open ? "bg-grey-normal" : "bg-opacity-0 "}  flex flex-row`}
+        flex-row`}
 			>
 				{/* mobile hamburger menu */}
 				<button className="md:hidden p-2 z-50" onClick={() => setOpen(!open)}>
@@ -60,7 +60,7 @@ export function Navbar() {
 
 				{/* mobile menu */}
 				<div
-					className={`absolute visible block md:invisible md:hidden top-12 w-full bg-grey-normal transition-all 
+					className={`absolute visible block md:invisible md:hidden top-12 w-full bg-background transition-all 
           ease-in-out duration-300 z-50`}
 				>
 					<div
@@ -131,16 +131,15 @@ function NavbarMenu({ links, activeLink, on_click, on_about_click }: NavMenuProp
 
 function MobileMenu({ links, activeLink, on_click, on_about_click }: NavMenuProps) {
 	return (
-		<div className="fixed top-0 w-full min-h-screen z-30 font-serif bg-white">
+		<div className="fixed top-0 w-full min-h-screen z-30 font-serif bg-background">
 			<motion.div className="flex" variants={mobileContainer} initial="hidden" animate="show" exit="exit">
 				<div className="z-40 w-full">
 					<div className="flex w-full justify-end">
 						<button onClick={on_click} className="p-2">
 							RET
-							{/* <CloseIcon className="active:text-muted-white" /> */}
 						</button>
 					</div>
-					<ul className="p-5">
+					<ul className="pl-8">
 						{links.map((link) => {
 							return (
 								<motion.li key={link.name} className="mb-3 mt-3" variants={item}>
@@ -150,14 +149,14 @@ function MobileMenu({ links, activeLink, on_click, on_about_click }: NavMenuProp
 										className={`text-6xl no-underline ${link.target === activeLink ? " " : ""}`}
 										aria-current={link.target === activeLink ? "page" : undefined}
 									>
-										{link.name.toUpperCase()}
+										{`.${link.name.toLowerCase()}`}
 									</Link>
 								</motion.li>
 							);
 						})}
 					</ul>
 				</div>
-				<div className="absolute w-full h-full bg-grey-normal z-30"></div>
+				{/* <div className="absolute w-full h-full bg-background z-30"></div> */}
 			</motion.div>
 		</div>
 	);
