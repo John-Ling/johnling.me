@@ -1,4 +1,4 @@
-import Home from ".";
+import { Hero } from "./(home)/hero";
 export default function Page() {
-	return <Home />;
+	return <Hero />;
 }

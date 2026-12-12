@@ -21,7 +21,7 @@ const container = {
 	},
 };
 
-export default function Hero() {
+export function Hero() {
 	const [rendered, setRendered] = useState<boolean>(false);
 	const [canvasSize, setCanvasSize] = useState<CanvasSize | null>(null);
 	const [specialEnabled] = useState<boolean>(() => {
