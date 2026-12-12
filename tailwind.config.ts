@@ -17,6 +17,7 @@ const config: Config = {
 			border: "#B0B0B0",
 			neutral: "#eaeaea",
 			link: "#0000EE",
+			"link-visited": "#551A8B",
 			orange: "#c5571c",
 			"orange-light": "#fd7202",
 			indigo: {

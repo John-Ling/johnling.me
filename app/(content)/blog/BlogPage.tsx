@@ -7,7 +7,7 @@ export default async function BlogPage() {
 	return (
 		<>
 			<title>Blog</title>
-			<h1 className="text-5xl font-serif mb-10">Do People Still Blog?</h1>
+			<h1 className="text-5xl font-serif mb-10">Blog</h1>
 			<BlogList posts={posts} />
 		</>
 	);

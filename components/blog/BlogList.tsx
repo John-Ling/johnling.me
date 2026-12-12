@@ -54,7 +54,7 @@ export function BlogList({ posts }: Props) {
 									<Link className="flex-1 text-md" href={`/blog/${post.slug}`}>
 										<span className="link">{post.title}</span>
 									</Link>
-									<time className="shrink-0 whitespace-nowrap text-xs tabular-nums font-mono text-foreground-muted ">
+									<time className="shrink-0 whitespace-nowrap text-xs font-mono text-foreground-muted ">
 										{formatDate(post.date)}
 									</time>
 								</div>
