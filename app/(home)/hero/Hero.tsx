@@ -6,7 +6,7 @@ import { lorenz_cleanup, lorenz_init, lorenz_next_frame } from "@/components/asc
 
 import { AsciiDisplay } from "@/components/ascii-display";
 import BadApple from "./BadApple";
-import HeroContactDetails from "@/components/hero/hero_contact_details";
+import { HeroContactDetails } from "@/components/hero";
 import { useAsciiAnimation } from "@/hooks";
 import { CanvasSize } from "@/types/hero/CanvasSize";
 import { breakpointLarge, breakpointMedium, breakpointSmall } from "@/hooks/useMediaQuery";
