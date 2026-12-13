@@ -51,23 +51,23 @@
 }
 
 .markdown em {
-	color: theme("colors.muted-white");
+	color: theme("colors.foreground-muted");
 }
 
 .markdown table {
-	border: solid 1px theme("colors.muted-white");
+	border: solid 1px theme("colors.foreground-muted");
 	background-color: theme("colors.grey.normal");
 }
 
 .markdown table thead {
-	border: solid 1px theme("colors.muted-white");
+	border: solid 1px theme("colors.foreground-muted");
 }
 
 .markdown td {
 	padding-left: 1rem;
 	padding-right: 1rem;
-	border-left: solid 1px theme("colors.muted-white");
-	border-right: solid 1px theme("colors.muted-white");
+	border-left: solid 1px theme("colors.foreground-muted");
+	border-right: solid 1px theme("colors.foreground-muted");
 }
 
 .markdown :not(pre) > code {

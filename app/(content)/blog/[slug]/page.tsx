@@ -1,5 +1,5 @@
 import matter from "gray-matter";
-import { get_post, get_sorted_posts } from "@/lib/posts";
+import { getPost, getSortedPosts } from "@/lib/posts";
 import { compileMDX } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import CodeBlock from "@/components/code-block/code_block";
@@ -56,7 +56,7 @@ export default async function Page(props: Params) {
 	return (
 		<>
 			<title>{title}</title>
-			<article className={`max-w-[1920px] w-11/12 lg:2/3 2xl:w-1/3 mx-auto ${style.markdown} text-sm pb-5`}>
+			<article className={`max-w-[1920px] w-2/3 ${style.markdown} text-sm pb-5`}>
 				<Link className="link font-mono" href="/blog">
 					Back
 				</Link>
@@ -73,12 +73,12 @@ export default async function Page(props: Params) {
 }
 
 export async function generateStaticParams() {
-	const posts = await get_sorted_posts();
+	const posts = await getSortedPosts();
 	return posts.map((p) => ({ slug: p.slug, title: p.title, date: p.date }));
 }
 
 export async function generateMetadata({ params }: Params) {
 	const { slug } = await params;
-	const post = await get_post(slug);
+	const post = await getPost(slug);
 	return { title: post.title, description: post.date };
 }
