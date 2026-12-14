@@ -95,8 +95,8 @@ export function Hero() {
 						<HeroContactDetails />
 						<div className="text-sm mt-auto md:mt-2 max-w-md ">
 							<p className="text-left">
-								Melbourne-based, full-stack developer with interests in visual design and low-level systems. Currently,
-								I&apos;m building a system to aggregate tech jobs and events in Melbourne.
+								Melbourne-based, full-stack developer with interests in infrastructure, low-level systems and visual
+								design. Currently, I&apos;m building a system to aggregate tech jobs and events in Melbourne.
 							</p>
 						</div>
 					</div>

@@ -15,8 +15,7 @@ export function AboutPage() {
 				articles and provide a canvas for making fun visuals.
 			</p>
 			<p className="max-w-md mt-4">
-				Beyond programming (biggest hobby), I like cooking, Linux ricing and I&apos;m getting into retro photography
-				with my 3DS.
+				Beyond programming, I like cooking, Linux ricing and I&apos;m getting into retro photography with my 3DS.
 			</p>
 			<div className="lg:row-span-2 max-w-md mt-10 mb-10">
 				{/* Desktop Layout */}
