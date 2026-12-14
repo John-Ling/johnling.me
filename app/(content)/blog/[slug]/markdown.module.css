@@ -56,7 +56,7 @@
 
 .markdown table {
 	border: solid 1px theme("colors.foreground-muted");
-	background-color: theme("colors.grey.normal");
+	background-color: theme("colors.background");
 }
 
 .markdown table thead {
@@ -71,12 +71,12 @@
 }
 
 .markdown :not(pre) > code {
-	background-color: #574e3d;
+	background-color: theme("colors.neutral");
 	padding: 0 1px;
 	margin: 1px;
 	border-radius: 2px;
-	font-size: 0.8rem;
-	color: #ebdbbc;
+	font-size: 0.7rem;
+	color: theme("colors.foreground");
 }
 
 .markdown pre {
@@ -94,22 +94,13 @@
 }
 
 .markdown a {
-	text-decoration: none;
+	text-decoration: underline;
+	color: theme("colors.link");
 	position: relative;
 }
 
-.markdown a::after {
-	content: "";
-	position: absolute;
-	bottom: 1px;
-	left: 50%;
-	transform: translateX(-50%);
-	width: fit-content;
-	min-width: calc(100% + 3px);
-	height: 2px;
-	background: theme("colors.orange");
-	opacity: 1;
-	transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+.markdown a:visited {
+	color: theme("colors.link-visited");
 }
 
 .markdown a:hover::after {

@@ -38,8 +38,11 @@ p {
 }
 
 .hljs {
-	color: #c9c9c9 !important; /* Default foreground */
-	background: #161616 !important; /* Editor background */
+	color: #c9c9c9 !important;
+	/* Default foreground */
+	background: #161616 !important;
+	line-height: 1.5;
+	/* Editor background */
 }
 
 .hljs::selection,
@@ -64,6 +67,7 @@ p {
 .hljs-operator {
 	color: #a9b7c6;
 }
+
 .hljs-operator {
 	opacity: 0.7;
 }
@@ -75,7 +79,8 @@ p {
 .hljs-selector-tag,
 .hljs-name,
 .hljs-deletion {
-	color: #9876aa; /* Darcula uses this purple for identifiers/selectors */
+	color: #9876aa;
+	/* Darcula uses this purple for identifiers/selectors */
 }
 
 /* Numbers, symbols, attrs, constants */
@@ -94,6 +99,7 @@ p {
 .hljs-title.class_ {
 	color: #ffc66d;
 }
+
 .hljs-strong {
 	font-weight: bold;
 	color: #ffc66d;
@@ -132,6 +138,7 @@ p {
 .hljs-keyword {
 	color: #cc7832;
 }
+
 .hljs-emphasis {
 	color: #cc7832;
 	font-style: italic;
@@ -143,6 +150,7 @@ p {
 .hljs-meta .hljs-string {
 	color: #bbb529;
 }
+
 .hljs-meta .hljs-keyword,
 .hljs-meta-keyword {
 	font-weight: bold;

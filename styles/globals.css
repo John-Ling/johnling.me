@@ -80,8 +80,3 @@ p {
 	font-size: 1rem;
 	line-height: 1.25rem;
 }
-
-.font-mono,
-.font-meslo {
-	letter-spacing: -0.05em;
-}

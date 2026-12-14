@@ -2,7 +2,7 @@ import matter from "gray-matter";
 import { getPost, getSortedPosts } from "@/lib/posts";
 import { compileMDX } from "next-mdx-remote/rsc";
 import Link from "next/link";
-import CodeBlock from "@/components/code-block/code_block";
+import { CodeBlock } from "@/components/code-block";
 import rehypeHighlight from "rehype-highlight";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
@@ -11,7 +11,7 @@ import rehypeKatex from "rehype-katex";
 
 import "katex/dist/katex.min.css";
 import style from "./markdown.module.css";
-import BlogContent from "./blog_content";
+import BlogContent from "./BlogContent";
 
 const BASE_URL = "https://blog-posts-607.pages.dev";
 type Params = {
@@ -57,14 +57,14 @@ export default async function Page(props: Params) {
 		<>
 			<title>{title}</title>
 			<article className={`max-w-[1920px] w-2/3 ${style.markdown} text-sm pb-5`}>
-				<Link className="link font-mono" href="/blog">
+				<Link className="link" href="/blog">
 					Back
 				</Link>
 				<h1 className="mt-5 mb-5 font-serif">{title}</h1>
-				<p className="mb-5 text-xs text-muted-white font-mono italic">{date}</p>
-				{updated && <p className="mb-5 text-xs text-muted-white font-mono italic">Updated: {updated}</p>}
+				<p className="mb-5 text-xs text-muted-white  font-sans italic">{date}</p>
+				{updated && <p className="mb-5 text-xs text-muted-white font-sans italic">Updated: {updated}</p>}
 				<BlogContent>{content}</BlogContent>
-				<Link className="link font-mono" href="/blog">
+				<Link className="link" href="/blog">
 					Back
 				</Link>
 			</article>
