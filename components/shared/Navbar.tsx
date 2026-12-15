@@ -24,7 +24,7 @@ export function Navbar() {
 	return (
 		<div className="overflow-hidden max-w-[1920px]">
 			<nav
-				className={`mx-auto w-11/12 flex justify-end lg:justify-center transition-all duration-10  z-50 m-0 p-0 font-serif
+				className={`mx-auto w-11/12 flex justify-end md:justify-center transition-all duration-10  z-50 m-0 p-0 font-serif
         flex-row`}
 			>
 				{/* mobile hamburger menu */}
@@ -88,7 +88,7 @@ function NavbarMenu({ links, activeLink, onClick }: NavMenuProps) {
 					<motion.li key={link.name} className="p-2" variants={item}>
 						<Link
 							onClick={onClick}
-							className="no-underline navlink transition-colors w-screen md:w-auto"
+							className="navlink w-screen md:w-auto"
 							aria-current={link.target === activeLink ? "page" : undefined}
 							href={link.target}
 						>
