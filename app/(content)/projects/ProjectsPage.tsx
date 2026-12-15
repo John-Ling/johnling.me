@@ -16,6 +16,7 @@ export default function ProjectsPage() {
 	return (
 		<>
 			<AnimatePresence>
+				{" "}
 				{modalOpened && selectedProject !== undefined && <ProjectModal project={selectedProject} onClose={onClose} />}
 			</AnimatePresence>
 			<title>Projects</title>

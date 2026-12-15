@@ -86,7 +86,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 								{project.description}
 							</p>
 							<Link
-								className={`text-xs font-sans no-underline mb-2 w-fit ${!project.sourceURL ? "pointer-events-none text-muted-white border-none" : "link"}`}
+								className={`text-sm no-underline mb-2 w-fit ${!project.sourceURL ? "pointer-events-none text-muted-white border-none" : "link"}`}
 								href={project.sourceURL ? project.sourceURL : "/"}
 								target="_blank"
 								rel="noopener"

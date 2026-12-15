@@ -8,7 +8,7 @@ interface Props {
 }
 
 export function ProjectCard({ project, onSelect, border = false }: Props) {
-	const maxTagCount = 3;
+	const MAX_TAG_COUNT = 5;
 	const projectFolder = `/images/projects/${project.imageFolder}/0.png`;
 
 	const on_click = () => {
@@ -38,13 +38,13 @@ export function ProjectCard({ project, onSelect, border = false }: Props) {
 			)}
 			<ul className="flex flex-wrap mt-1 mb-2 font-sans select-none">
 				{project.tags.map((tag: string, index) => {
-					if (index < maxTagCount) {
+					if (index < MAX_TAG_COUNT) {
 						return (
 							<li key={tag} className="pt-1 pr-1 text-xs">
 								<span className="bg-neutral border-1 p-1 pointer-events-none rounded-sm ">{tag}</span>
 							</li>
 						);
-					} else if (index === maxTagCount) {
+					} else if (index === MAX_TAG_COUNT) {
 						return (
 							<li key={"..."} className="pt-1 text-xs">
 								<span className="pl-1 pr-1 select-none pointer-events-none">...</span>
