@@ -24,7 +24,7 @@ export function Navbar() {
 	return (
 		<div className="overflow-hidden max-w-[1920px]">
 			<nav
-				className={`mx-auto w-11/12 flex justify-end md:justify-center transition-all duration-10  z-50 m-0 p-0 font-serif
+				className={`mx-auto w-11/12 flex justify-end md:justify-start lg:justify-center  transition-all duration-10  z-50 m-0 p-0 font-serif
         flex-row`}
 			>
 				{/* mobile hamburger menu */}
