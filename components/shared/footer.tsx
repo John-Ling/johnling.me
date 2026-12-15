@@ -18,7 +18,7 @@ export default function Footer({ updatedOn }: Props) {
 						{asciiBanner}
 					</p>
 					<span className=" mt-3 lg:ml-3 ">
-						Last Updated On <span>{updatedOn}</span>
+						Last Updated on <span>{updatedOn}</span>
 					</span>
 				</div>
 			</div>
