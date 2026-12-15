@@ -68,12 +68,6 @@ const dt = 0.01;
 // console.log(rho);
 let lorenzPoints: LorenzPoint[] = [];
 const lorenzChars = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
-let tilt = 0.25;
-let t = 1000;
-
-const WARP_STEP = 0.01;
-const WARP_MAX = 0.3;
-const WARP_MIN = 0.2;
 
 export function lorenz_init(width: number, height: number) {
 	lorenzPoints = [{ x: 0.1, y: 0, z: 0, char: lorenzChars[lorenzChars.length - 1] }];
@@ -107,37 +101,23 @@ function render_next_lorenz_point() {
 		z: currentPoint.z + dz,
 		char: lorenzChars[lorenzChars.length - 1],
 	});
-	t += WARP_STEP;
 }
-
-// bounds x within -19.5 and 19.5
-// y within -27 and 27
-// Attractor will be this many characters in dimensions
 
 export function lorenz_next_frame(framebuffer: string[][], width: number, height: number) {
 	render_next_lorenz_point();
-
-	// Clear screen to render points again
 	for (let y = 0; y < height; y++) {
 		for (let x = 0; x < width; x++) {
 			framebuffer[y][x] = " ";
 		}
 	}
 
-	// if (lorenzPoints.length >= 3000) {
-	// 	lorenzPoints.shift();
-	// }
-
-	// magic number for scaling
-	// console.log(width, height)
-	// const scale = (width * height) / 5396;
 	const scale = 4;
 	// console.log("Scale ", scale)
 	lorenzPoints.forEach((point, i) => {
 		const offsetX = width / 2;
 		const offsetY = height / 2;
 		const xp = Math.floor(point.x * scale + offsetX);
-		const yp = Math.floor(-point.y * scale * tilt + offsetY);
+		const yp = Math.floor(-point.y * scale * 0.25 + offsetY);
 
 		if (xp >= 0 && xp < width && yp >= 0 && yp < height) {
 			const renderChar = lorenzChars[Math.floor((i / lorenzPoints.length) * lorenzChars.length)];
@@ -146,6 +126,7 @@ export function lorenz_next_frame(framebuffer: string[][], width: number, height
 	});
 
 	// tilt = WARP_MIN + (WARP_MAX - WARP_MIN) * ((Math.sin(t) + 1) / 2)
+	// t += WARP_STEP;
 	return framebuffer;
 }
 
