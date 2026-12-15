@@ -55,6 +55,17 @@ export const serif = localFont({
 	variable: "--font-serif",
 });
 
+export const header = localFont({
+	src: [
+		{
+			path: "../public/fonts/TimesNewRoman-Bold.ttf",
+			weight: "700",
+			style: "bold",
+		},
+	],
+	variable: "--font-header",
+});
+
 export const sansSerif = localFont({
 	src: [
 		{

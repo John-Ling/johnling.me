@@ -81,6 +81,7 @@ const config: Config = {
 			mono: ["var(--font-mono)"],
 			serif: ["var(--font-serif)"],
 			sans: ["var(--font-sans-serif)"],
+			header: ["var(--font-header)"],
 		},
 	},
 	plugins: [],

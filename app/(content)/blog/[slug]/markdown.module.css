@@ -4,6 +4,11 @@
 	margin-bottom: 1rem;
 }
 
+.markdown .title {
+	font-size: 1.8rem;
+	margin-bottom: 0.5rem;
+}
+
 .markdown h2 {
 	font-family: var(--font-serif);
 	font-size: 1.75rem;

@@ -46,7 +46,7 @@ export function BlogList({ posts }: Props) {
 		<>
 			{sections.map(({ year, posts }) => (
 				<section className="mb-12" key={year}>
-					<h2 className="mb-2 text-4xl">{year}</h2>
+					<h2 className="mb-2 text-2xl font-header">{year}</h2>
 					<ul>
 						{posts.map((post) => (
 							<li key={post.slug}>
@@ -54,9 +54,7 @@ export function BlogList({ posts }: Props) {
 									<Link className="flex-1 text-md" href={`/blog/${post.slug}`}>
 										<span className="link">{post.title}</span>
 									</Link>
-									<time className="shrink-0 whitespace-nowrap text-xs font-mono text-foreground-muted ">
-										{formatDate(post.date)}
-									</time>
+									<time className="shrink-0 whitespace-nowrap text-xs font-mono ">{formatDate(post.date)}</time>
 								</div>
 							</li>
 						))}

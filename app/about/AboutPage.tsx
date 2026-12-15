@@ -8,7 +8,7 @@ import { Align } from "@/components/shared";
 export function AboutPage() {
 	return (
 		<Align>
-			<h1 className="text-5xl font-serif mb-4">About Me</h1>
+			<h1 className="text-4xl mb-4">About Me</h1>
 			<p className="max-w-md">
 				In 2026, I graduated with a degree in Computer Science from the University of Melbourne. I built this website
 				back in 2022 as part of an online course. Since then, however, I&apos;ve kept it around to host my technical
