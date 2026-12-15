@@ -56,7 +56,7 @@ export default async function Page(props: Params) {
 	return (
 		<>
 			<title>{title}</title>
-			<article className={`max-w-[1920px] w-2/3 ${style.markdown} text-sm pb-5`}>
+			<article className={`max-w-[1920px] w-full lg:w-10/12 mx-auto md:mx-0 ${style.markdown} text-sm pb-5`}>
 				<Link className="link" href="/blog">
 					Back
 				</Link>
