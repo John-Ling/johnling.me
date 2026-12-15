@@ -14,11 +14,14 @@ export default function Footer({ updatedOn }: Props) {
 		<footer className="flex flex-row p-3 mt-2 mb-4 justify-between items-center border border-border  bg-background w-11/12 lg:w-1/2  mx-auto text-sm">
 			<div className="flex w-full items-center justify-between" aria-hidden>
 				<div className="flex flex-col items-center w-full">
-					<p aria-hidden className="text-[0.67rem] leading-snug whitespace-pre select-none font-ascii">
+					<p
+						aria-hidden
+						className="text-[0.67rem] leading-snug tracking-[-0.1em] whitespace-pre select-none font-ascii"
+					>
 						{asciiBanner}
 					</p>
 					<span className=" mt-3 lg:ml-3 ">
-						Last Updated on <span>{updatedOn}</span>
+						Last updated at <span>{updatedOn}</span>
 					</span>
 				</div>
 			</div>
