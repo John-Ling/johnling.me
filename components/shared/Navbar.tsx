@@ -118,7 +118,7 @@ function MobileMenu({ links, activeLink, onClick }: NavMenuProps) {
 									<Link
 										href={link.target}
 										onClick={onClick}
-										className="text-6xl no-underline"
+										className="text-3xl no-underline font-header"
 										aria-current={link.target === activeLink ? "page" : undefined}
 									>
 										{`.${link.name.toLowerCase()}`}
