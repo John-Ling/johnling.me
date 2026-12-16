@@ -34,16 +34,6 @@ export const projects: Project[] = [
 		sourceLabel: "Live site",
 		tags: ["NextJS", "Supabase", "Tailwind", "Agentic Systems", "Figma"],
 	},
-
-	{
-		title: "Internship Project: Annual Report RAG System",
-		shortDescription: "RAG system for over 100 companies",
-		description: `At the first company I worked at, my problem was that officers found it difficult to query specific information across multiple annual reports for companies. To solve this, my project was a building RAG web app for querying 100 large Malaysian companies along with a Python ingestion pipeline to gather and process the data.`,
-		imageFolder: "internship-1",
-		sourceURL: null,
-		sourceLabel: null,
-		tags: ["MySQL", "React", "Flask", "Langchain", "Sass"],
-	},
 	{
 		title: "LING-UX",
 		shortDescription: "Linux web terminal to showcase low-level projects",
@@ -66,6 +56,16 @@ export const projects: Project[] = [
 		tags: ["C++", "Make"],
 	},
 	{
+		title: "Internship Project: Annual Report RAG System",
+		shortDescription: "RAG system for over 100 companies",
+		description: `At the first company I worked at, my problem was that officers found it difficult to query specific information across multiple annual reports for companies. To solve this, my project was a building RAG web app for querying 100 large Malaysian companies along with a Python ingestion pipeline to gather and process the data.`,
+		imageFolder: "internship-1",
+		sourceURL: null,
+		sourceLabel: null,
+		tags: ["MySQL", "React", "Flask", "Langchain", "Sass"],
+	},
+
+	{
 		title: "Nixie Tube Watch",
 		shortDescription: "Building circuits with old Soviet technology",
 		description: `Designed my own circuitry to drive nixie tubes, wrote AVR C for the first time to optimise for speed and fix a multiplexing flickering issue. I also built my own library to interface with a DS1302 timekeeping chip for fun. Ultimately scrapped the project because the watch was too thick but I'm thinking of making a clock out of it.`,
@@ -74,7 +74,6 @@ export const projects: Project[] = [
 		sourceLabel: "GitHub",
 		tags: ["ATmega328p", "AVR C"],
 	},
-
 	{
 		title: "Naive Bayes Classifier",
 		shortDescription: "The project that kept me sane during exams",
@@ -84,6 +83,15 @@ export const projects: Project[] = [
 		sourceURL: "https://spam.johnling.me",
 		sourceLabel: "Live site",
 		tags: ["Rust", "AWS", "Github Actions", "HTML", "CSS", "Javascript"],
+	},
+	{
+		title: "rot",
+		shortDescription: "67 Programming Language",
+		description: `I got bored during a club meeting so I wrote an interpreter for a Brainfuck-like language in Rust using variations of 67 as operators. I later added support for generating x86-64 assembly. I'd target LLVM IR but it deserves better than to be used in this farcical stain of a project.`,
+		imageFolder: "rot",
+		sourceURL: "https://github.com/John-Ling/rot",
+		sourceLabel: "GitHub",
+		tags: ["Rust", "Assembly"],
 	},
 	{
 		title: "ramble.johnling.me",
@@ -97,15 +105,6 @@ export const projects: Project[] = [
 		tags: ["Flask", "Docker", "React", "Sass", "NGINX"],
 	},
 
-	{
-		title: "rot",
-		shortDescription: "67 Programming Language",
-		description: `I got bored during a club meeting so I wrote an interpreter for a Brainfuck-like language in Rust using variations of 67 as operators. I later added support for generating x86-64 assembly. I'd target LLVM IR but it deserves better than to be used in this farcical stain of a project.`,
-		imageFolder: "rot",
-		sourceURL: "https://github.com/John-Ling/rot",
-		sourceLabel: "GitHub",
-		tags: ["Rust", "Assembly"],
-	},
 	{
 		title: "Cameraman",
 		shortDescription: "Real-time tracking using OpenCV and motors",
