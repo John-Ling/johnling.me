@@ -10,13 +10,21 @@ export function AboutPage() {
 		<Align>
 			<h1 className="text-4xl mb-4">About Me</h1>
 			<p className="max-w-md">
-				In 2026, I graduated with a degree in Computer Science from the University of Melbourne. I built this website
-				back in 2022 as part of an online course. Since then, however, I&apos;ve kept it around to host my technical
-				articles and provide a canvas for making fun visuals.
+				I started programming back in 2019 where I built a Python Kahoot bot with Selenium. It was fun so I&apos;ve kept
+				going ever since. This website was first deployed in 2022 as part of an online course. I&apos;ve kept it around
+				to host my technical articles and provide a canvas for exploring web design (currently on the 4th redesign of
+				this site).
 			</p>
-			<p className="max-w-md mt-4">
-				Beyond programming, I like cooking, Linux ricing and I&apos;m getting into retro photography with my 3DS.
-			</p>
+			<ul className="mt-4">
+				<li>Things I like:</li>
+				<li>- Low-level programming</li>
+				<li>- Early-2000s style photography</li>
+				<li>- Restoring and working with old technology</li>
+				<li>- Deploying services and infra on my home lab</li>
+				<li>- Shell scripting to improve terminal workflows</li>
+				<li>- Writing</li>
+				<li>- Cooking and eating various styles of roast duck</li>
+			</ul>
 			<div className="lg:row-span-2 max-w-md mt-10 mb-10">
 				{/* Desktop Layout */}
 				<div className="hidden lg:grid grid-cols-3 grid-rows-2 gap-1">

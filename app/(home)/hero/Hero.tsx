@@ -85,7 +85,7 @@ export function Hero() {
 	return (
 		<>
 			<div>
-				<div className="mx-auto h-[80vh]  w-11/12 mt-5 mb-10 lg:mb-0 flex justify-center">
+				<div className="mx-auto h-[80vh]  w-11/12 mt-1 md:mt-4 mb-10 lg:mb-0 flex justify-center">
 					<div className="flex flex-col w-full lg:w-1/2 z-20 pl-2 ">
 						<div className="text-4xl z-0 text-left">
 							<h1 className="m-0 pb-2 leading-none">John Ling</h1>
@@ -94,7 +94,9 @@ export function Hero() {
 						<div className="text-sm mt-auto md:mt-2 max-w-md ">
 							<p className="text-left">
 								Melbourne-based, full-stack developer with interests in infrastructure, low-level systems and visual
-								design. Currently, I&apos;m building a system to aggregate tech jobs and events in Melbourne.
+								design. In 2026, I graduated from the University of Melbourne with a degree in Computer Science and
+								experience building systems for companies and technical clubs. Currently, I&apos;m enjoying my Summer
+								break and building a system to aggregate tech jobs and events in Melbourne.
 							</p>
 						</div>
 					</div>
