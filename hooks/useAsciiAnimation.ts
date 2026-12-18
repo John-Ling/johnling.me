@@ -1,6 +1,7 @@
 import { Canvas } from "@/types/hero/Canvas";
 import { CanvasSize } from "@/types/hero/CanvasSize";
 import { useEffect, useRef, useState } from "react";
+import { breakpointSmall } from "./useMediaQuery";
 
 interface CommonAnimationProps {
 	animationSpeed?: number;
@@ -11,7 +12,7 @@ interface StandardAnimationProps extends CommonAnimationProps {
 	type: "standard";
 	nextFrame: (buffer: Canvas, width: number, height: number) => Canvas;
 	cleanup: () => void;
-	initCanvas?: (width: number, height: number) => Canvas;
+	initCanvas?: (width: number, height: number, viewportSmall: boolean) => Canvas;
 }
 
 interface BadAppleProps extends CommonAnimationProps {
@@ -28,6 +29,8 @@ export type AsciiAnimationProps = StandardAnimationProps | BadAppleProps;
 export function useAsciiAnimation(props: AsciiAnimationProps) {
 	const ANIMATION_SPEED = props.animationSpeed ?? 30;
 	const animationRequestID = useRef<number>(0);
+	const viewportSmall = breakpointSmall();
+	console.log(viewportSmall);
 
 	const [framebuffer, setFramebuffer] = useState<Canvas>(
 		Array(props.size?.height)
@@ -44,7 +47,7 @@ export function useAsciiAnimation(props: AsciiAnimationProps) {
 		if (props.type === "standard") {
 			console.log("[LOG] initialising canvas");
 			frame = props.initCanvas
-				? props.initCanvas(props.size.width, props.size.height)
+				? props.initCanvas(props.size.width, props.size.height, viewportSmall)
 				: Array(props.size.height)
 						.fill(null)
 						.map(() => Array(props.size!.width).fill(" "));

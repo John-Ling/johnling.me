@@ -69,11 +69,15 @@ const dt = 0.01;
 let lorenzPoints: LorenzPoint[] = [];
 const lorenzChars = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
-export function lorenz_init(width: number, height: number) {
+let horizontalPosition = 1 / 2;
+
+export function lorenzInit(width: number, height: number, viewportSmall: boolean) {
 	lorenzPoints = [{ x: 0.1, y: 0, z: 0, char: lorenzChars[lorenzChars.length - 1] }];
 
+	horizontalPosition = viewportSmall ? 0.4 : 0.58;
+
 	for (let i = 0; i < 1000; i++) {
-		render_next_lorenz_point();
+		renderLorenzPoint();
 	}
 
 	return Array(height)
@@ -81,7 +85,7 @@ export function lorenz_init(width: number, height: number) {
 		.map(() => Array(width).fill(" "));
 }
 
-function render_next_lorenz_point() {
+function renderLorenzPoint() {
 	const currentPoint = lorenzPoints.at(-1);
 	if (currentPoint === undefined) {
 		return;
@@ -103,19 +107,19 @@ function render_next_lorenz_point() {
 	});
 }
 
-export function lorenz_next_frame(framebuffer: string[][], width: number, height: number) {
-	render_next_lorenz_point();
+export function lorenzNextFrame(framebuffer: string[][], width: number, height: number) {
+	renderLorenzPoint();
 	for (let y = 0; y < height; y++) {
 		for (let x = 0; x < width; x++) {
 			framebuffer[y][x] = " ";
 		}
 	}
 
-	const scale = 4;
+	const scale = 4.4;
 	// console.log("Scale ", scale)
 	lorenzPoints.forEach((point, i) => {
 		const offsetX = width / 2;
-		const offsetY = height / 2 + 4;
+		const offsetY = height * horizontalPosition;
 		const xp = Math.floor(point.x * scale + offsetX);
 		const yp = Math.floor(-point.y * scale * 0.25 + offsetY);
 
@@ -130,7 +134,7 @@ export function lorenz_next_frame(framebuffer: string[][], width: number, height
 	return framebuffer;
 }
 
-export function lorenz_cleanup() {
+export function lorenzCleanup() {
 	lorenzPoints = [];
 	return;
 }

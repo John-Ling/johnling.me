@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { motion, stagger } from "framer-motion";
 
-import { lorenz_cleanup, lorenz_init, lorenz_next_frame } from "@/components/ascii-display/animations";
+import { lorenzCleanup, lorenzInit, lorenzNextFrame } from "@/components/ascii-display/animations";
 
 import { AsciiDisplay } from "@/components/ascii-display";
 import BadApple from "./BadApple";
@@ -73,9 +73,9 @@ export function Hero() {
 	const { framebuffer: lorenzFramebuffer } = useAsciiAnimation({
 		type: "standard",
 		size: canvasSize,
-		nextFrame: lorenz_next_frame,
-		cleanup: lorenz_cleanup,
-		initCanvas: lorenz_init,
+		nextFrame: lorenzNextFrame,
+		cleanup: lorenzCleanup,
+		initCanvas: lorenzInit,
 	});
 
 	if (specialEnabled && rendered) {
@@ -85,7 +85,7 @@ export function Hero() {
 	return (
 		<>
 			<div>
-				<div className="mx-auto h-[92vh]  w-11/12 md:mt-4 mb-10 lg:mb-0 flex justify-center">
+				<div className="mx-auto h-[88vh]  w-11/12 md:mt-4 mb-10 lg:mb-0 flex justify-center">
 					<div className="flex flex-col w-full lg:w-1/2 z-20 pl-2 ">
 						<div className="text-4xl z-0 text-left">
 							<h1 className="m-0 pb-2 leading-none">John Ling</h1>
