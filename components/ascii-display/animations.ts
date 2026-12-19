@@ -115,7 +115,7 @@ export function lorenzNextFrame(framebuffer: string[][], width: number, height: 
 		}
 	}
 
-	const scale = 4.4;
+	const scale = 4;
 	// console.log("Scale ", scale)
 	lorenzPoints.forEach((point, i) => {
 		const offsetX = width / 2;

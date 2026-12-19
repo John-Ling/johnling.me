@@ -8,7 +8,7 @@ import { Align } from "@/components/shared";
 export function AboutPage() {
 	return (
 		<Align>
-			<h1 className="text-4xl mb-4">About Me</h1>
+			<h1 className="text-5xl mb-4">About Me</h1>
 			<p className="max-w-md">
 				I started programming back in 2019 where I built a Python Kahoot bot with Selenium. It was fun so I&apos;ve kept
 				going ever since. This website was first deployed in 2022 as part of an online course. I&apos;ve kept it around

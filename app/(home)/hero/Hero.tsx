@@ -87,11 +87,11 @@ export function Hero() {
 			<div>
 				<div className="mx-auto h-[88vh]  w-11/12 md:mt-4 mb-10 lg:mb-0 flex justify-center">
 					<div className="flex flex-col w-full lg:w-1/2 z-20 pl-2 ">
-						<div className="text-4xl z-0 text-left">
+						<div className="text-5xl z-0 text-left">
 							<h1 className="m-0 pb-2 leading-none">John Ling</h1>
 						</div>
 						<HeroContactDetails />
-						<div className="text-sm mt-auto md:mt-2 max-w-md ">
+						<div className="mt-auto md:mt-2 max-w-md ">
 							<p>
 								Melbourne-based, full-stack developer with interests in infrastructure, low-level systems and visual
 								design. Specifically, I&apos;m a Computer Science graduate from the University of Melbourne with
