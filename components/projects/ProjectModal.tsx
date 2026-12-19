@@ -71,7 +71,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 					exit={{ opacity: 0, transform: "translateY(8px)" }}
 					className="bg-background border border-border p-3 w-full lg:w-7/12 h-fit  m-auto"
 				>
-					<button className="flex pr-2 pt-2 justify-end items-center w-full focus:outline-none" onClick={onClose}>
+					<button
+						className="flex pr-2 pt-2 text-lg justify-end items-center w-full focus:outline-none"
+						onClick={onClose}
+					>
 						RET
 					</button>
 					<div className="lg:px-20 mx-auto">

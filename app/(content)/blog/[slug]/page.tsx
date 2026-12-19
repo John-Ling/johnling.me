@@ -61,8 +61,8 @@ export default async function Page(props: Params) {
 					Back
 				</Link>
 				<h1 className={`mt-5 mb-5 ${style.title}`}>{title}</h1>
-				<p className="mb-5 text-xs text-muted-white font-sans italic">{date}</p>
-				{updated && <p className="mb-5 text-xs text-muted-white font-sans italic">Updated: {updated}</p>}
+				<p className="mb-5 text-xs text-muted-white font-sans ">{date}</p>
+				{updated && <p className="mb-5 text-xs text-foreground-muted font-sans ">Updated: {updated}</p>}
 				<BlogContent>{content}</BlogContent>
 				<Link className="link" href="/blog">
 					Back

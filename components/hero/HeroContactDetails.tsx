@@ -1,5 +1,4 @@
 export function HeroContactDetails() {
-	const SEPARATOR = "|";
 	return (
 		<div className="flex flex-col justify-center md:justify-start  gap-1">
 			<div>

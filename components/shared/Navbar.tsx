@@ -28,9 +28,8 @@ export function Navbar() {
         flex-row`}
 			>
 				{/* mobile hamburger menu */}
-				<button className="md:hidden p-2 z-50" onClick={() => setMobileOpen(!mobileOpen)}>
+				<button className="md:hidden p-2 z-50 text-lg" onClick={() => setMobileOpen(!mobileOpen)}>
 					JMP
-					{/* <MenuIcon className="active:text-muted-white" /> */}
 				</button>
 
 				{/* desktop menu */}
@@ -107,7 +106,7 @@ function MobileMenu({ links, activeLink, onClick }: NavMenuProps) {
 			<motion.div className="flex" variants={mobileContainer} initial="hidden" animate="show" exit="exit">
 				<div className="z-40 w-full">
 					<div className="flex w-full justify-end">
-						<button onClick={onClick} className="p-2">
+						<button onClick={onClick} className="p-2 text-lg">
 							RET
 						</button>
 					</div>
