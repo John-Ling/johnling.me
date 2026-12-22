@@ -16,7 +16,7 @@ export function ProjectCard({ project, onSelect, border = false }: Props) {
 	};
 
 	return (
-		<div className="bg-background border border-dotted border-border p-3 h-90 max-w-md">
+		<div className="bg-background border shadow-md border-dotted border-border p-3 h-90 max-w-md">
 			<h2 onClick={on_click} className={`text-lg mb-2 mt-2 select-none`}>
 				{project.title}
 			</h2>

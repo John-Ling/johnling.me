@@ -45,13 +45,13 @@ export function BlogList({ posts }: Props) {
 	return (
 		<>
 			{sections.map(({ year, posts }) => (
-				<section className="mb-12" key={year}>
-					<h2 className="mb-2 text-2xl font-header">{year}</h2>
+				<section className="mb-8" key={year}>
+					<h2 className="mb-2 text-3xl font-serif">{year}</h2>
 					<ul>
 						{posts.map((post, i) => (
 							<li key={post.slug}>
 								<div
-									className={`pb-3 pt-3 flex items-baseline justify-between gap-8 ${i !== posts.length - 1 ? "border-b border-border border-dashed" : ""} md:gap-4`}
+									className={`pb-2 pt-2 flex items-baseline justify-between gap-8 ${i !== posts.length - 1 ? "" : ""} md:gap-4`}
 								>
 									<Link className="flex-" href={`/blog/${post.slug}`}>
 										<span className="link">{post.title}</span>

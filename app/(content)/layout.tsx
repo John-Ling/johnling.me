@@ -1,4 +1,4 @@
-import Footer from "@/components/shared/footer";
+import { Footer } from "@/components/shared";
 import { Align } from "@/components/shared";
 import { getUpdatedOn } from "@/lib/updated";
 export default async function ContentLayout({

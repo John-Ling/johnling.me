@@ -64,6 +64,15 @@ export const projects: Project[] = [
 		sourceLabel: null,
 		tags: ["MySQL", "React", "Flask", "Langchain", "Sass"],
 	},
+	{
+		title: "rot",
+		shortDescription: "67 Programming Language",
+		description: `I got bored during a club meeting so I wrote an interpreter for a Brainfuck-like language in Rust using variations of 67 as operators. I later added support for generating x86-64 assembly. I'd target LLVM IR but it deserves better than to be used in this farcical stain of a project.`,
+		imageFolder: "rot",
+		sourceURL: "https://github.com/John-Ling/rot",
+		sourceLabel: "GitHub",
+		tags: ["Rust", "Assembly"],
+	},
 
 	{
 		title: "Nixie Tube Watch",
@@ -76,22 +85,13 @@ export const projects: Project[] = [
 	},
 	{
 		title: "Naive Bayes Classifier",
-		shortDescription: "The project that kept me sane during exams",
+		shortDescription: "Project to keep me sane during exams",
 		description: `My final semester exams were super stressful so when I took a break from studying I implemented and tuned a Naive Bayes classifier in Rust to identify spam emails with a 94% F1 score. The classifier is currently deployed on a simple website with web assembly hosted on AWS S3 and Cloudfront.
 		`,
 		imageFolder: "spam",
 		sourceURL: "https://spam.johnling.me",
 		sourceLabel: "Live site",
 		tags: ["Rust", "AWS", "Github Actions", "HTML", "CSS", "Javascript"],
-	},
-	{
-		title: "rot",
-		shortDescription: "67 Programming Language",
-		description: `I got bored during a club meeting so I wrote an interpreter for a Brainfuck-like language in Rust using variations of 67 as operators. I later added support for generating x86-64 assembly. I'd target LLVM IR but it deserves better than to be used in this farcical stain of a project.`,
-		imageFolder: "rot",
-		sourceURL: "https://github.com/John-Ling/rot",
-		sourceLabel: "GitHub",
-		tags: ["Rust", "Assembly"],
 	},
 	{
 		title: "ramble.johnling.me",

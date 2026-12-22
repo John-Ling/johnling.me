@@ -23,7 +23,7 @@ export default function BadApple() {
 				</div>
 			) : (
 				<div className="flex flex-col justify-center items-center min-h-screen w-full">
-					<button className="bg-grey-dark p-3 hover:bg-[#101010] hover:text-[#E0E0E0]" onClick={start_playing}>
+					<button className="bg-grey-dark p-3 text-background" onClick={start_playing}>
 						Play
 					</button>
 					<p>You might want to turn down your volume</p>

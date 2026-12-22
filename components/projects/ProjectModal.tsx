@@ -72,7 +72,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 					className="bg-background border border-border p-3 w-full lg:w-7/12 h-fit  m-auto"
 				>
 					<button
-						className="flex pr-2 pt-2 text-lg justify-end items-center w-full focus:outline-none"
+						className="flex pr-2 pt-2 text-base justify-end items-center w-full focus:outline-none"
 						onClick={onClose}
 					>
 						RET
@@ -85,9 +85,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 						</div>
 						<div className="flex flex-col w-full md:w-3/4 mx-auto">
 							{tags}
-							<p className="whitespace-pre-line mt-2 mb-2 max-h-52 md:max-h-none overflow-y-auto md:overflow-y-visible mx-auto">
-								{project.description}
-							</p>
+							<div className="space-y-2 mt-2 mb-2 max-h-52 md:max-h-none overflow-y-auto md:overflow-y-visible mx-auto">
+								{project.description.split(/\n\s*\n/).map((paragraph, i) => (
+									<p key={i} className="whitespace-pre-line">
+										{paragraph}
+									</p>
+								))}
+							</div>
 							<Link
 								className={`text-sm no-underline mb-2 w-fit ${!project.sourceURL ? "pointer-events-none text-muted-white border-none" : "link"}`}
 								href={project.sourceURL ? project.sourceURL : "/"}
