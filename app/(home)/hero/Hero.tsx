@@ -98,8 +98,9 @@ export function Hero() {
 								experience building systems through internships and technical club roles.
 							</p>
 							<p className="mt-2 md:mt-4">
-								Currently, I&apos;m enjoying my Summer break and building a system to aggregate tech jobs and events in
-								Melbourne.
+								Currently, I&apos;m building out a flybuys-like membership system for my Computer Science club to
+								encourage more people to come to our events. On the side, I&apos;ve been messing around with AI agents
+								to try automate the boring stuff on my computer.
 							</p>
 						</div>
 					</div>
