@@ -98,9 +98,9 @@ export function Hero() {
 								experience building systems through internships and technical club roles.
 							</p>
 							<p className="mt-2 md:mt-4">
-								Currently, I&apos;m building out a flybuys-like membership system for my Computer Science club to
-								encourage more people to come to our events. On the side, I&apos;ve been messing around with AI agents
-								to try automate the boring stuff on my computer.
+								Currently, I&apos;m scaling up a point-based membership system I built for a university club to increase
+								engagement with events. I&apos;ve also been messing around with AI agents to automate the boring stuff
+								on my computer.
 							</p>
 						</div>
 					</div>
