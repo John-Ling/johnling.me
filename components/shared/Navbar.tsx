@@ -120,7 +120,7 @@ function MobileMenu({ links, activeLink, onClick }: NavMenuProps) {
 										className="text-3xl no-underline font-header"
 										aria-current={link.target === activeLink ? "page" : undefined}
 									>
-										{`.${link.name.toLowerCase()}`}
+										{`${link.name}`}
 									</Link>
 								</motion.li>
 							);
