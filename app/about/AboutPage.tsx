@@ -10,17 +10,17 @@ export function AboutPage() {
 		<Align>
 			<h1 className="text-4xl mb-2">About Me</h1>
 			<p className="max-w-md">
-				I started programming back in 2019 when I wrote a Python script using to play Kahoot for me using Selenium; it
-				was fun so I&apos;ve kept going and haven&apos;t stopped since. This website was first deployed in 2022 as part
-				of an online course. I&apos;ve kept it around to host my technical articles and provide a canvas for exploring
-				web design (currently on the 4th redesign of this site).
+				I started coding back in 2019 when I wrote a Python script using to play Kahoot for me using Selenium; it was
+				fun so I&apos;ve kept going and haven&apos;t stopped since. This website was first deployed in 2022 as part of
+				an online course. I&apos;ve kept it around to host my technical articles and provide a canvas for exploring web
+				design (currently on the 4th redesign of this site).
 			</p>
 			<ul className="mt-2">
 				<li>Things I like:</li>
 				<li>- Programming (especially low-level stuff)</li>
 				<li>- Restoring and working with old technology</li>
 				<li>- Early-2000s style photography</li>
-				<li>- Creating shell scripts to improve terminal work</li>
+				<li>- Shell scripts and agents that automate drudgery</li>
 				<li>- Self-hosting daily services on my homelab</li>
 				<li>- Cooking and eating various styles of roast duck</li>
 				<li>- Writing</li>

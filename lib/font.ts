@@ -52,16 +52,16 @@ export const serif = localFont({
 
 export const header = localFont({
 	src: [
-		// {
-		// 	path: "../public/fonts/DMSerifText-Regular.ttf",
-		// 	weight: "400",
-		// 	style: "normal",
-		// },
 		{
-			path: "../public/fonts/TimesNewRoman-Bold.woff2",
-			weight: "700",
-			style: "bold",
+			path: "../public/fonts/DMSerifText-Regular.ttf",
+			weight: "400",
+			style: "normal",
 		},
+		// {
+		// 	path: "../public/fonts/TimesNewRoman-Bold.woff2",
+		// 	weight: "700",
+		// 	style: "bold",
+		// },
 	],
 	variable: "--font-header",
 });

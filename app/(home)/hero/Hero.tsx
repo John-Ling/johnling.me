@@ -87,7 +87,7 @@ export function Hero() {
 			<div>
 				<div className="mx-auto h-[90vh] w-11/12 md:mt-4 mb-10 lg:mb-0 flex justify-center">
 					<div className="flex flex-col w-full lg:w-1/2 z-20 pl-2 ">
-						<div className="text-4xl z-0 text-left">
+						<div className="text-5xl z-0 text-left">
 							<h1 className="m-0 pb-2 leading-none">John Ling</h1>
 						</div>
 						<HeroContactDetails />
@@ -98,9 +98,8 @@ export function Hero() {
 								internships and technical club roles.
 							</p>
 							<p className="mt-2">
-								Currently, I&apos;m scaling a points-based membership system I created for my university club in
-								preparation for a full rollout next year. I&apos;ve also been messing around with AI agents to automate
-								the boring stuff on my computer.
+								Currently, I&apos;m scaling a points-based membership system I built this year for my club for a full
+								2027 release
 							</p>
 						</div>
 					</div>
