@@ -51,7 +51,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 		<dialog
 			ref={dialogRef}
 			aria-label={project.title}
-			className="m-0 h-full w-full max-w-none max-h-none overflow-y-auto border-0 bg-[transparent] p-0 [&::backdrop]:bg-[transparent]"
+			className="m-0 h-full w-full max-w-none max-h-none overflow-y-auto border-0 bg-[transparent] p-0 [&::backdrop]:bg-[transparent] "
 			onCancel={(event) => {
 				event.preventDefault();
 				onClose();
@@ -69,7 +69,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 					initial={{ opacity: 0, transform: "translateY(8px)" }}
 					animate={{ opacity: 1, transform: "translateY(0px)" }}
 					exit={{ opacity: 0, transform: "translateY(8px)" }}
-					className="bg-background border border-border p-3 w-full lg:w-7/12 h-fit  m-auto"
+					className="bg-background border border-border p-3 w-full lg:w-7/12 h-fit  m-auto "
 				>
 					<button
 						className="flex pr-2 pt-2 text-base justify-end items-center w-full focus:outline-none"
@@ -78,8 +78,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 						RET
 					</button>
 					<div className="lg:px-20 mx-auto">
+						{/* <h2 className="font-header text-2xl mx-auto" >{project.title}</h2> */}
+
 						<div
-							className={`max-w-5xl flex items-center justify-center my-4 ${requiresBorder(project.title) ? "border border-border" : ""}`}
+							className={`max-w-4xl mx-auto flex items-center justify-center my-4 ${requiresBorder(project.title) ? "border border-border" : ""}`}
 						>
 							<Image src={projectFolder} width={1920} height={1080} alt="Project image" />
 						</div>

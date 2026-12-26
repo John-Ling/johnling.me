@@ -22,17 +22,17 @@ export default async function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={`${monoAscii.variable} ${mono.variable} ${serif.variable} ${sansSerif.variable} ${header.variable} antialiased`}
+			className={`${monoAscii.variable} ${mono.variable} ${serif.variable} ${sansSerif.variable} ${header.variable} antialiased `}
 		>
 			<head>
-				{/* <link rel="preload" as="image" href="images/background.png" fetchPriority="high" /> */}
+				<link rel="preload" as="image" href="images/background.png" fetchPriority="high" />
 				<link
 					rel="stylesheet"
 					type="text/css"
 					href="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/devicon.min.css"
 				/>
 			</head>
-			<body className="overflow-x-hidden">
+			<body className="overflow-x-hidden ">
 				<Navbar />
 				<main className="max-w-[1920px]">
 					{children}

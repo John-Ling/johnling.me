@@ -11,7 +11,7 @@ const config: Config = {
 	theme: {
 		extend: {},
 		colors: {
-			background: "#FFFFFF",
+			background: "#ffffff",
 			foreground: "#000000",
 			"foreground-muted": "#494949",
 			border: "#B0B0B0",
