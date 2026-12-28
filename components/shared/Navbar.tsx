@@ -24,9 +24,12 @@ export function Navbar() {
 	return (
 		<div className="overflow-hidden max-w-[1920px]">
 			<nav
-				className={`mx-auto w-11/12 flex justify-end md:justify-start lg:justify-center  transition-all duration-10  z-50 m-0 p-0 font-serif
+				className={`mx-auto w-11/12 flex justify-between md:justify-start lg:justify-center  items-center transition-all duration-10  z-50 m-0 p-0 font-serif
         flex-row`}
 			>
+				<Link href="/" className="text-foreground md:hidden text-lg pl-2">
+					{path !== "/" ? "John Ling" : ""}
+				</Link>
 				{/* mobile hamburger menu */}
 				<button className="md:hidden p-2 z-50 text-lg" onClick={() => setMobileOpen(!mobileOpen)}>
 					JMP
@@ -102,10 +105,10 @@ function NavbarMenu({ links, activeLink, onClick }: NavMenuProps) {
 
 function MobileMenu({ links, activeLink, onClick }: NavMenuProps) {
 	return (
-		<div className="fixed top-0 w-full min-h-screen z-30 font-serif bg-background">
-			<motion.div className="flex" variants={mobileContainer} initial="hidden" animate="show" exit="exit">
-				<div className="z-40 w-full">
-					<div className="flex w-full justify-end">
+		<div className="fixed top-0 left-0 w-full min-h-screen z-30 font-serif bg-background">
+			<motion.div className="flex justify-end" variants={mobileContainer} initial="hidden" animate="show" exit="exit">
+				<div className="z-40 w-full ">
+					<div className="mx-auto w-11/12 flex justify-end">
 						<button onClick={onClick} className="p-2 text-lg">
 							RET
 						</button>
