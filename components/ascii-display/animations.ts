@@ -64,8 +64,8 @@ const sigma = 10
 const rho = 29
 const beta = 8 / 3
 const dt = 0.01
+const scale = 3.9
 
-// console.log(rho);
 let lorenzPoints: LorenzPoint[] = []
 const lorenzChars = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
@@ -115,8 +115,6 @@ export function lorenzNextFrame(framebuffer: string[][], width: number, height: 
 		}
 	}
 
-	const scale = 4
-	// console.log("Scale ", scale)
 	lorenzPoints.forEach((point, i) => {
 		const offsetX = width / 2
 		const offsetY = height * horizontalPosition
@@ -128,9 +126,6 @@ export function lorenzNextFrame(framebuffer: string[][], width: number, height: 
 			framebuffer[yp][xp] = renderChar
 		}
 	})
-
-	// tilt = WARP_MIN + (WARP_MAX - WARP_MIN) * ((Math.sin(t) + 1) / 2)
-	// t += WARP_STEP;
 	return framebuffer
 }
 

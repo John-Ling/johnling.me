@@ -80,9 +80,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 					<div className="lg:px-20 mx-auto">
 						{/* <h2 className="font-header text-2xl mx-auto" >{project.title}</h2> */}
 
-						<div
-							className={`max-w-4xl mx-auto flex items-center justify-center my-4 ${requiresBorder(project.title) ? "border border-border" : ""}`}
-						>
+						<div className={`max-w-4xl mx-auto flex items-center justify-center my-4 `}>
 							<Image src={projectFolder} width={1920} height={1080} alt="Project image" />
 						</div>
 						<div className="flex flex-col w-full md:w-3/4 mx-auto">

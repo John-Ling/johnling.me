@@ -54,7 +54,7 @@ h1 {
 }
 
 img {
-	border: solid 1px theme("colors.foreground");
+	border: solid 1px theme("colors.border");
 }
 
 .link {
@@ -69,6 +69,10 @@ img {
 
 .link:visited {
 	color: theme("colors.link-visited");
+}
+
+.codeblock * {
+	font-family: var(--font-mono) !important;
 }
 
 p {

@@ -32,9 +32,9 @@ export function CodeBlock({ language = "plaintext", filename = "", canCopy = tru
 	}
 
 	return (
-		<div className="bg-[#161616] border-2 border-grey-light flex flex-col mb-5 mt-5">
+		<div className="bg-[#161616] border-2 codeblock border-grey-light flex flex-col mb-5 mt-5">
 			{filename !== "" && (
-				<div className=" bg-[#161616] pt-1 pl-3">
+				<div className=" bg-[#161616] pt-1 pl-2">
 					<p className="text-neutral font-sans p-0 m-0 text-sm leading-none">{filename}</p>
 				</div>
 			)}
@@ -43,7 +43,10 @@ export function CodeBlock({ language = "plaintext", filename = "", canCopy = tru
 				{/* line numbers */}
 				<div className="bg-[#161616]" aria-hidden>
 					{lineNumbers.map((number: string, index) => (
-						<p key={index} className="font-mono h-[15px] text-sm pl-2 pr-2 select-none text-background  text-right">
+						<p
+							key={index}
+							className="font-mono h-[15px] line-number text-sm pl-2 pr-2 select-none text-background  text-right"
+						>
 							{number}
 						</p>
 					))}
