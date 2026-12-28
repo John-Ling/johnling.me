@@ -1,3 +1,20 @@
+.sans * {
+	font-family: var(--font-sans-serif);
+}
+
+.serif * {
+	font-family: var(--font-serif);
+}
+
+.serif h1,
+.serif h2,
+.serif h3,
+.serif h4,
+.serif h5,
+.serif h6 {
+	font-family: var(--font-header) !important;
+}
+
 .markdown h1 {
 	font-size: 2.25rem;
 	line-height: 2.5rem;
@@ -10,7 +27,6 @@
 }
 
 .markdown h2 {
-	font-family: var(--font-header);
 	font-size: 1.75rem;
 	line-height: 2.5rem;
 	margin-top: 2rem;
@@ -18,7 +34,6 @@
 }
 
 .markdown h3 {
-	font-family: var(--font-header);
 	font-size: 1.5rem;
 	line-height: 2.5rem;
 	font-weight: 700;
@@ -27,20 +42,17 @@
 }
 
 .markdown h4 {
-	font-family: var(--font-header);
 	font-size: 1.25rem;
 	line-height: 2.5rem;
 	font-weight: 700;
 }
 
 .markdown h5 {
-	font-family: var(--font-header);
 	font-size: 1rem;
 	line-height: 2.5rem;
 }
 
 .markdown h6 {
-	font-family: var(--font-header);
 	font-size: 0.75rem;
 	line-height: 2.5rem;
 }
@@ -77,12 +89,19 @@
 }
 
 .markdown :not(pre) > code {
+	font-family: var(--font-mono) !important;
 	background-color: theme("colors.neutral");
 	padding: 0 1px;
 	margin: 1px;
 	border-radius: 2px;
 	font-size: 0.7rem;
 	color: theme("colors.foreground");
+}
+
+.markdown pre,
+.markdown pre code,
+.markdown pre code * {
+	font-family: var(--font-mono) !important;
 }
 
 .markdown pre {
@@ -97,6 +116,10 @@
 .markdown code .hljs {
 	color: theme("colors.foreground") !important;
 	font-size: 1rem !important;
+}
+
+.back {
+	font-family: var(--font-serif);
 }
 
 .markdown a {

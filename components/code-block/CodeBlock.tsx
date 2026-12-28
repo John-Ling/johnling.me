@@ -33,9 +33,12 @@ export function CodeBlock({ language = "plaintext", filename = "", canCopy = tru
 
 	return (
 		<div className="bg-[#161616] border-2 border-grey-light flex flex-col mb-5 mt-5">
-			<div className=" bg-[#161616] pt-1 pl-3">
-				<p className="text-neutral font-sans p-0 m-0 text-sm leading-none">{filename}</p>
-			</div>
+			{filename !== "" && (
+				<div className=" bg-[#161616] pt-1 pl-3">
+					<p className="text-neutral font-sans p-0 m-0 text-sm leading-none">{filename}</p>
+				</div>
+			)}
+
 			<div className="flex flex-row">
 				{/* line numbers */}
 				<div className="bg-[#161616]" aria-hidden>

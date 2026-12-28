@@ -93,13 +93,13 @@ export function Hero() {
 						<HeroContactDetails />
 						<div className="mt-auto md:mt-2 max-w-md ">
 							<p>
-								Melbourne-based, full-stack developer with interests in infrastructure and low-level systems.
-								Specifically, I&apos;m a CS graduate from the University of Melbourne with experience building through
-								internships and technical club roles.
+								Melbourne-based, full-stack developer interested in visuals and infrastructure. I&apos;m a CS graduate
+								from the University of Melbourne with experience building and owning projects through multiple
+								internships spanning startups to a bank.
 							</p>
 							<p className="mt-2">
-								Currently, I&apos;m scaling a points-based membership system I built this year for my club for a full
-								2027 release
+								Currently, I&apos;m scaling a points-based membership system I built this year for my CS club for a full
+								2027 release.
 							</p>
 						</div>
 					</div>

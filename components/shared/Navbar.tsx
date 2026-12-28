@@ -87,7 +87,7 @@ function NavbarMenu({ links, activeLink, onClick }: NavMenuProps) {
 					<motion.li key={link.name} className="p-2" variants={item}>
 						<Link
 							onClick={onClick}
-							className="navlink w-screen md:w-auto"
+							className={`navlink w-screen md:w-auto `}
 							aria-current={link.target === activeLink ? "page" : undefined}
 							href={link.target}
 						>

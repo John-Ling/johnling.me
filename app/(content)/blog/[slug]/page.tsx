@@ -56,18 +56,9 @@ export default async function Page(props: Params) {
 	return (
 		<>
 			<title>{title}</title>
-			<article className={`max-w-[1920px] w-full lg:w-10/12 mx-auto md:mx-0 ${style.markdown} text-sm pb-5`}>
-				<Link className="link" href="/blog">
-					Back
-				</Link>
-				<h1 className={`mt-5 mb-5 ${style.title}`}>{title}</h1>
-				<p className="mb-5 text-xs text-muted-white font-sans ">{date}</p>
-				{updated && <p className="mb-5 text-xs text-foreground-muted font-sans ">Updated: {updated}</p>}
-				<BlogContent>{content}</BlogContent>
-				<Link className="link" href="/blog">
-					Back
-				</Link>
-			</article>
+			<BlogContent title={title} date={date} updated={updated}>
+				{content}
+			</BlogContent>
 		</>
 	);
 }

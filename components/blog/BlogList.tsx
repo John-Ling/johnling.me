@@ -53,8 +53,8 @@ export function BlogList({ posts }: Props) {
 								<div
 									className={`pb-2 pt-2 flex items-baseline justify-between gap-8 ${i !== posts.length - 1 ? "" : ""} md:gap-4`}
 								>
-									<Link className="flex-" href={`/blog/${post.slug}`}>
-										<span className="link">{post.title}</span>
+									<Link className="link" href={`/blog/${post.slug}`}>
+										{post.title}
 									</Link>
 									<time className="shrink-0 whitespace-nowrap text-xs font-mono text-foreground-muted">
 										{formatDate(post.date)}
