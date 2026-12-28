@@ -1,5 +1,5 @@
-import { PhotoGrid } from "@/components/photo-grid";
-import { Align } from "@/components/shared";
+import { PhotoGrid } from "@/components/photo-grid"
+import { Align } from "@/components/shared"
 
 export function AboutPage() {
 	return (
@@ -27,5 +27,5 @@ export function AboutPage() {
 				</ul>
 			</div>
 		</Align>
-	);
+	)
 }

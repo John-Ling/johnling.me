@@ -1,4 +1,4 @@
-import ProjectsPage from "./ProjectsPage";
+import ProjectsPage from "./ProjectsPage"
 export default function Page() {
-	return <ProjectsPage />;
+	return <ProjectsPage />
 }

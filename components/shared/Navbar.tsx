@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
-import { AnimatePresence, motion, stagger } from "framer-motion";
+import { useState } from "react"
+import { usePathname } from "next/navigation"
+import Link from "next/link"
+import { AnimatePresence, motion, stagger } from "framer-motion"
 
 interface NavLink {
-	name: string;
-	target: string;
+	name: string
+	target: string
 }
 
 export function Navbar() {
@@ -16,10 +16,10 @@ export function Navbar() {
 		{ name: "About", target: "/about" },
 		{ name: "Projects", target: "/projects" },
 		{ name: "Blog", target: "/blog" },
-	];
+	]
 
-	const [mobileOpen, setMobileOpen] = useState<boolean>(false);
-	const path: string = "/" + usePathname().split("/")[1];
+	const [mobileOpen, setMobileOpen] = useState<boolean>(false)
+	const path: string = "/" + usePathname().split("/")[1]
 
 	return (
 		<div className="overflow-hidden max-w-[1920px]">
@@ -52,7 +52,7 @@ export function Navbar() {
 				</div>
 			</nav>
 		</div>
-	);
+	)
 }
 
 const mobileContainer = {
@@ -66,17 +66,17 @@ const mobileContainer = {
 	exit: {
 		opacity: 0,
 	},
-};
+}
 
 const item = {
 	hidden: { opacity: 0, transform: "translateY(8px)" },
 	show: { opacity: 1, transform: "translateY(0px)" },
-};
+}
 
 interface NavMenuProps {
-	links: NavLink[];
-	activeLink: string;
-	onClick: () => void;
+	links: NavLink[]
+	activeLink: string
+	onClick: () => void
 }
 
 function NavbarMenu({ links, activeLink, onClick }: NavMenuProps) {
@@ -94,10 +94,10 @@ function NavbarMenu({ links, activeLink, onClick }: NavMenuProps) {
 							{link.name}
 						</Link>
 					</motion.li>
-				);
+				)
 			})}
 		</ul>
-	);
+	)
 }
 
 function MobileMenu({ links, activeLink, onClick }: NavMenuProps) {
@@ -123,12 +123,12 @@ function MobileMenu({ links, activeLink, onClick }: NavMenuProps) {
 										{`${link.name}`}
 									</Link>
 								</motion.li>
-							);
+							)
 						})}
 					</ul>
 				</div>
 				{/* <div className="absolute w-full h-full bg-background z-30"></div> */}
 			</motion.div>
 		</div>
-	);
+	)
 }

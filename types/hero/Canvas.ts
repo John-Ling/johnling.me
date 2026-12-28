@@ -1,1 +1,1 @@
-export type Canvas = string[][];
+export type Canvas = string[][]

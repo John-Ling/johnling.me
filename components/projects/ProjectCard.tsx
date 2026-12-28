@@ -1,19 +1,19 @@
-import { Project } from "@/types/projects/project";
-import Image from "next/image";
+import { Project } from "@/types/projects/project"
+import Image from "next/image"
 
 interface Props {
-	project: Project;
-	onSelect: (project: Project) => void;
-	border: boolean;
+	project: Project
+	onSelect: (project: Project) => void
+	border: boolean
 }
 
 export function ProjectCard({ project, onSelect, border = false }: Props) {
-	const MAX_TAG_COUNT = 5;
-	const projectFolder = `/images/projects/${project.imageFolder}/0.png`;
+	const MAX_TAG_COUNT = 5
+	const projectFolder = `/images/projects/${project.imageFolder}/0.png`
 
 	const on_click = () => {
-		onSelect(project);
-	};
+		onSelect(project)
+	}
 
 	return (
 		<div className="bg-background border shadow-md border-dotted border-border p-3 h-90 max-w-md">
@@ -43,16 +43,16 @@ export function ProjectCard({ project, onSelect, border = false }: Props) {
 							<li key={tag} className="pt-1 pr-1 text-xs">
 								<span className="bg-neutral border-1 p-1 pointer-events-none rounded-sm ">{tag}</span>
 							</li>
-						);
+						)
 					} else if (index === MAX_TAG_COUNT) {
 						return (
 							<li key={"..."} className="pt-1 text-xs">
 								<span className="pl-1 pr-1 select-none pointer-events-none">...</span>
 							</li>
-						);
+						)
 					}
 				})}
 			</ul>
 		</div>
-	);
+	)
 }

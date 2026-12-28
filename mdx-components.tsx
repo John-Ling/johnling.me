@@ -1,9 +1,9 @@
-import type { MDXComponents } from "mdx/types";
-import { CodeBlock } from "./components/code-block";
+import type { MDXComponents } from "mdx/types"
+import { CodeBlock } from "./components/code-block"
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
 	return {
 		CodeBlock,
 		...components,
-	};
+	}
 }

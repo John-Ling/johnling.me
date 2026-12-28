@@ -1,1 +1,1 @@
-export { HeroContactDetails } from "./HeroContactDetails";
+export { HeroContactDetails } from "./HeroContactDetails"

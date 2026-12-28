@@ -1,73 +1,73 @@
-"use client";
-import { useEffect, useRef } from "react";
+"use client"
+import { useEffect, useRef } from "react"
 
 interface AsciiDisplayProps {
-	framebuffer?: string[][];
-	fontSize?: number; // measured in rem
+	framebuffer?: string[][]
+	fontSize?: number // measured in rem
 }
 
 export function AsciiDisplay({ framebuffer, fontSize }: AsciiDisplayProps) {
-	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const canvasRef = useRef<HTMLCanvasElement>(null)
 
 	useEffect(() => {
 		if (framebuffer === undefined || fontSize === undefined) {
-			return;
+			return
 		}
 
-		const canvas = canvasRef.current;
+		const canvas = canvasRef.current
 		if (canvas === null) {
-			return;
+			return
 		}
 
-		const fontSizeInPixels = fontSize * 16;
-		const dpr = window.devicePixelRatio || 1;
+		const fontSizeInPixels = fontSize * 16
+		const dpr = window.devicePixelRatio || 1
 
-		const characterWidth = fontSizeInPixels * 0.6; // 0.6 = monospace aspect ratio
-		const characterHeight = fontSizeInPixels + 3;
-		const canvasWidth = characterWidth * framebuffer[0].length;
-		const canvasHeight = characterHeight * framebuffer.length;
+		const characterWidth = fontSizeInPixels * 0.6 // 0.6 = monospace aspect ratio
+		const characterHeight = fontSizeInPixels + 3
+		const canvasWidth = characterWidth * framebuffer[0].length
+		const canvasHeight = characterHeight * framebuffer.length
 
-		const fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-mono-ascii") || "monospace";
+		const fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-mono-ascii") || "monospace"
 
 		const render = () => {
-			const ctx = canvas.getContext("2d");
+			const ctx = canvas.getContext("2d")
 			if (ctx === null) {
-				return;
+				return
 			}
 
 			// Reassigning width resets the bitmap and transform, so re-running
 			// render() after the webfont loads redraws cleanly.
-			canvas.width = canvasWidth * dpr;
-			canvas.height = canvasHeight * dpr;
-			canvas.style.width = `${canvasWidth}px`;
-			canvas.style.height = `${canvasHeight}px`;
+			canvas.width = canvasWidth * dpr
+			canvas.height = canvasHeight * dpr
+			canvas.style.width = `${canvasWidth}px`
+			canvas.style.height = `${canvasHeight}px`
 
-			ctx.scale(dpr, dpr);
-			ctx.fillStyle = "#000000";
-			ctx.font = `${fontSizeInPixels}px ${fontFamily}`;
+			ctx.scale(dpr, dpr)
+			ctx.fillStyle = "#000000"
+			ctx.font = `${fontSizeInPixels}px ${fontFamily}`
 
 			for (let i = 0; i < framebuffer.length; i++) {
-				ctx.fillText(framebuffer[i].join(""), 0, i * characterHeight);
+				ctx.fillText(framebuffer[i].join(""), 0, i * characterHeight)
 			}
-		};
+		}
 
-		render();
+		render()
 
 		// Re-render once the self-hosted webfont finishes loading, so the
 		// first paint isn't stuck on the fallback monospace font.
 		if (document.fonts.status === "loading") {
-			let cancelled = false;
+			let cancelled = false
 			document.fonts.ready.then(() => {
 				if (!cancelled) {
-					render();
+					render()
 				}
-			});
+			})
 
 			return () => {
-				cancelled = true;
-			};
+				cancelled = true
+			}
 		}
-	}, [framebuffer, fontSize]);
+	}, [framebuffer, fontSize])
 
-	return <canvas ref={canvasRef} />;
+	return <canvas ref={canvasRef} />
 }

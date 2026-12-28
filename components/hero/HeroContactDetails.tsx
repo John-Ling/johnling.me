@@ -34,5 +34,5 @@ export function HeroContactDetails() {
 				</a>
 			</div>
 		</div>
-	);
+	)
 }

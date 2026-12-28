@@ -2,4 +2,4 @@
 module.exports = {
 	siteUrl: "https://johnling.me",
 	generateRobotsTxt: true,
-};
+}

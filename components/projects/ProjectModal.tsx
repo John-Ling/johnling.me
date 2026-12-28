@@ -1,19 +1,19 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
-import { Project } from "@/types/projects/project";
+import Image from "next/image"
+import Link from "next/link"
+import { useEffect, useRef } from "react"
+import { motion } from "framer-motion"
+import { Project } from "@/types/projects/project"
 
 interface ProjectModalProps {
-	project: Project;
-	onClose: () => void;
+	project: Project
+	onClose: () => void
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
-	const dialogRef = useRef<HTMLDialogElement>(null);
-	const projectFolder = `/images/projects/${project.imageFolder}/0.png`;
+	const dialogRef = useRef<HTMLDialogElement>(null)
+	const projectFolder = `/images/projects/${project.imageFolder}/0.png`
 	const tags = (
 		<ul className="flex flex-wrap font-sans">
 			{project.tags.map((tag: string) => {
@@ -21,31 +21,31 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 					<li key={tag} className="pr-1 mb-1 text-xs select-none">
 						<span className="bg-neutral text-xs  border-1 p-1 rounded-sm">{tag}</span>
 					</li>
-				);
+				)
 			})}
 		</ul>
-	);
+	)
 
 	// the native modal dialog gives us ESC, focus trapping, an inert background and focus restore.
 	// it stays open while framer-motion plays the exit animation, and is closed just before unmount.
 	useEffect(() => {
-		const dialog = dialogRef.current;
-		if (!dialog) return;
+		const dialog = dialogRef.current
+		if (!dialog) return
 
 		if (!dialog.open) {
-			dialog.showModal();
+			dialog.showModal()
 		}
 
 		return () => {
 			if (dialog.open) {
-				dialog.close();
+				dialog.close()
 			}
-		};
-	}, []);
+		}
+	}, [])
 
 	const requiresBorder = (title: string) => {
-		return title.toLowerCase() === "internship project: workflow builder";
-	};
+		return title.toLowerCase() === "internship project: workflow builder"
+	}
 
 	return (
 		<dialog
@@ -53,8 +53,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 			aria-label={project.title}
 			className="m-0 h-full w-full max-w-none max-h-none overflow-y-auto border-0 bg-[transparent] p-0 [&::backdrop]:bg-[transparent] "
 			onCancel={(event) => {
-				event.preventDefault();
-				onClose();
+				event.preventDefault()
+				onClose()
 			}}
 		>
 			<motion.div
@@ -107,5 +107,5 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 				</motion.div>
 			</div>
 		</dialog>
-	);
+	)
 }

@@ -1,34 +1,34 @@
-"use client";
+"use client"
 
-import { isValidElement } from "react";
-import hljs from "highlight.js";
-import "./theme.css";
+import { isValidElement } from "react"
+import hljs from "highlight.js"
+import "./theme.css"
 
 interface CodeBlockProps {
-	language?: string;
-	filename?: string;
-	canCopy?: boolean;
-	children: React.ReactNode;
+	language?: string
+	filename?: string
+	canCopy?: boolean
+	children: React.ReactNode
 }
 
 function extractText(node: React.ReactNode): string {
-	if (typeof node === "string") return node;
-	if (typeof node === "number") return String(node);
-	if (Array.isArray(node)) return node.map(extractText).join("");
+	if (typeof node === "string") return node
+	if (typeof node === "number") return String(node)
+	if (Array.isArray(node)) return node.map(extractText).join("")
 	if (isValidElement<{ children?: React.ReactNode }>(node)) {
-		return extractText(node.props.children);
+		return extractText(node.props.children)
 	}
-	return "";
+	return ""
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function CodeBlock({ language = "plaintext", filename = "", canCopy = true, children }: CodeBlockProps) {
-	const cleanCode = extractText(children).trim();
-	const lineNumbers: string[] = generate_lines(cleanCode);
+	const cleanCode = extractText(children).trim()
+	const lineNumbers: string[] = generate_lines(cleanCode)
 
 	function generate_lines(code: string) {
-		const lineCount = code.split(/\r\n|\r|\n/).length;
-		return Array.from({ length: lineCount }, (_, i) => (i + 1).toString());
+		const lineCount = code.split(/\r\n|\r|\n/).length
+		return Array.from({ length: lineCount }, (_, i) => (i + 1).toString())
 	}
 
 	return (
@@ -53,5 +53,5 @@ export function CodeBlock({ language = "plaintext", filename = "", canCopy = tru
 				</pre>
 			</div>
 		</div>
-	);
+	)
 }

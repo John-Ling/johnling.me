@@ -1,15 +1,15 @@
-"use client";
-import { useEffect, useState } from "react";
-import { motion, stagger } from "framer-motion";
+"use client"
+import { useEffect, useState } from "react"
+import { motion, stagger } from "framer-motion"
 
-import { lorenzCleanup, lorenzInit, lorenzNextFrame } from "@/components/ascii-display/animations";
+import { lorenzCleanup, lorenzInit, lorenzNextFrame } from "@/components/ascii-display/animations"
 
-import { AsciiDisplay } from "@/components/ascii-display";
-import BadApple from "./BadApple";
-import { HeroContactDetails } from "@/components/hero";
-import { useAsciiAnimation } from "@/hooks";
-import { CanvasSize } from "@/types/hero/CanvasSize";
-import { breakpointLarge, breakpointMedium, breakpointSmall } from "@/hooks/useMediaQuery";
+import { AsciiDisplay } from "@/components/ascii-display"
+import BadApple from "./BadApple"
+import { HeroContactDetails } from "@/components/hero"
+import { useAsciiAnimation } from "@/hooks"
+import { CanvasSize } from "@/types/hero/CanvasSize"
+import { breakpointLarge, breakpointMedium, breakpointSmall } from "@/hooks/useMediaQuery"
 
 const container = {
 	hidden: { opacity: 0 },
@@ -19,56 +19,56 @@ const container = {
 			delayChildren: stagger(0.1),
 		},
 	},
-};
+}
 
 export function Hero() {
-	const [rendered, setRendered] = useState<boolean>(false);
-	const [canvasSize, setCanvasSize] = useState<CanvasSize | null>(null);
+	const [rendered, setRendered] = useState<boolean>(false)
+	const [canvasSize, setCanvasSize] = useState<CanvasSize | null>(null)
 	const [specialEnabled] = useState<boolean>(() => {
 		if (typeof window !== "undefined") {
-			const searchParams = new URLSearchParams(window.location.search);
-			return searchParams.has("apple");
+			const searchParams = new URLSearchParams(window.location.search)
+			return searchParams.has("apple")
 		}
 
-		return false;
-	});
-	const isMobile = breakpointSmall();
-	const isTablet = breakpointMedium();
-	const isDesktop = breakpointLarge();
+		return false
+	})
+	const isMobile = breakpointSmall()
+	const isTablet = breakpointMedium()
+	const isDesktop = breakpointLarge()
 
 	const initSize = () => {
 		if (typeof window === "undefined") {
-			return { width: 65, height: 20, fontSize: 1 } as CanvasSize;
+			return { width: 65, height: 20, fontSize: 1 } as CanvasSize
 		}
 
-		let fontSize = 0.2;
+		let fontSize = 0.2
 		if (isMobile) {
-			fontSize = 0.22;
+			fontSize = 0.22
 		}
 
 		if (isTablet) {
-			fontSize = 0.5;
+			fontSize = 0.5
 		}
 
 		if (isDesktop) {
-			fontSize = 0.6;
+			fontSize = 0.6
 		}
 
-		const fontSizeInPixels = fontSize * 16; // 16 = 1rem
-		const characterWidth = fontSizeInPixels * 0.6; // 0.6 = monospace aspect ratio
-		const characterHeight = fontSizeInPixels + 3;
+		const fontSizeInPixels = fontSize * 16 // 16 = 1rem
+		const characterWidth = fontSizeInPixels * 0.6 // 0.6 = monospace aspect ratio
+		const characterHeight = fontSizeInPixels + 3
 
 		return {
 			width: Math.floor(window.innerWidth / characterWidth),
 			height: Math.floor(window.innerHeight / characterHeight),
 			fontSize: fontSize,
-		};
-	};
+		}
+	}
 
 	useEffect(() => {
-		setCanvasSize(initSize());
-		setRendered(true);
-	}, []);
+		setCanvasSize(initSize())
+		setRendered(true)
+	}, [])
 
 	const { framebuffer: lorenzFramebuffer } = useAsciiAnimation({
 		type: "standard",
@@ -76,10 +76,10 @@ export function Hero() {
 		nextFrame: lorenzNextFrame,
 		cleanup: lorenzCleanup,
 		initCanvas: lorenzInit,
-	});
+	})
 
 	if (specialEnabled && rendered) {
-		return <BadApple />;
+		return <BadApple />
 	}
 
 	return (
@@ -119,5 +119,5 @@ export function Hero() {
 				</div>
 			</motion.div>
 		</>
-	);
+	)
 }

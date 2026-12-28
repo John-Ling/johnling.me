@@ -1,7 +1,7 @@
-import React from "react";
+import React from "react"
 
 interface Props {
-	children: React.ReactNode;
+	children: React.ReactNode
 }
 
 export function Align({ children }: Props) {
@@ -9,5 +9,5 @@ export function Align({ children }: Props) {
 		<div className={`w-11/12 flex justify-center mx-auto pt-1 md:pt-4`}>
 			<div className="flex flex-col w-full lg:w-1/2 z-20 pl-2">{children}</div>
 		</div>
-	);
+	)
 }

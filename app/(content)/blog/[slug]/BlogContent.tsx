@@ -1,21 +1,21 @@
-"use client";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import style from "./markdown.module.css";
+"use client"
+import Link from "next/link"
+import { useEffect, useState } from "react"
+import style from "./markdown.module.css"
 
 interface Props {
-	title: string;
-	date: string;
-	updated?: string;
-	children?: React.ReactNode;
+	title: string
+	date: string
+	updated?: string
+	children?: React.ReactNode
 }
 
 export default function BlogContent({ children, title, date, updated }: Props) {
-	const [fontActive, setFontActive] = useState<"SANS" | "SERIF">("SERIF");
+	const [fontActive, setFontActive] = useState<"SANS" | "SERIF">("SERIF")
 
 	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
+		window.scrollTo(0, 0)
+	}, [])
 
 	return (
 		<article
@@ -39,5 +39,5 @@ export default function BlogContent({ children, title, date, updated }: Props) {
 				Back
 			</Link>
 		</article>
-	);
+	)
 }

@@ -1,23 +1,23 @@
-import { Analytics } from "@vercel/analytics/next";
-import { Navbar } from "@/components/shared";
-import type { Metadata, Viewport } from "next";
-import { monoAscii, mono, serif, sansSerif, header } from "@/lib/font";
-import "/styles/globals.css";
+import { Analytics } from "@vercel/analytics/next"
+import { Navbar } from "@/components/shared"
+import type { Metadata, Viewport } from "next"
+import { monoAscii, mono, serif, sansSerif, header } from "@/lib/font"
+import "/styles/globals.css"
 
 export const metadata: Metadata = {
 	title: "John Ling",
 	description: "John Ling's Website",
-};
+}
 
 export const viewport: Viewport = {
 	initialScale: 1,
 	width: "device-width",
-};
+}
 
 export default async function RootLayout({
 	children,
 }: Readonly<{
-	children: React.ReactNode;
+	children: React.ReactNode
 }>) {
 	return (
 		<html
@@ -40,5 +40,5 @@ export default async function RootLayout({
 				</main>
 			</body>
 		</html>
-	);
+	)
 }

@@ -1,8 +1,8 @@
-import Image from "next/image";
-import myself_vertical from "@/public/images/homepage/myself.jpg";
-import nixie from "@/public/images/homepage/nixie.png";
-import peking from "@/public/images/homepage/peking.jpg";
-import study from "@/public/images/homepage/study.jpg";
+import Image from "next/image"
+import myself_vertical from "@/public/images/homepage/myself.jpg"
+import nixie from "@/public/images/homepage/nixie.png"
+import peking from "@/public/images/homepage/peking.jpg"
+import study from "@/public/images/homepage/study.jpg"
 
 export const PhotoGrid = () => (
 	<div className="lg:row-span-2 max-w-md">
@@ -27,4 +27,4 @@ export const PhotoGrid = () => (
 			<Image src={myself_vertical} className="block lg:hidden" alt="Picture of the creator of the website" />
 		</div>
 	</div>
-);
+)

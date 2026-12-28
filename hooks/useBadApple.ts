@@ -1,7 +1,7 @@
-import { bapple_init, bapple_next_frame } from "@/components/ascii-display/animations";
-import { useAsciiAnimation } from "./useAsciiAnimation";
-import { RefObject, useEffect, useState } from "react";
-import { CanvasSize } from "@/types/hero/CanvasSize";
+import { bapple_init, bapple_next_frame } from "@/components/ascii-display/animations"
+import { useAsciiAnimation } from "./useAsciiAnimation"
+import { RefObject, useEffect, useState } from "react"
+import { CanvasSize } from "@/types/hero/CanvasSize"
 
 /**
  * Hook to play fucking bad apple on my website
@@ -9,9 +9,9 @@ import { CanvasSize } from "@/types/hero/CanvasSize";
  * @returns
  */
 export function useBadApple(audioRef: RefObject<HTMLAudioElement | null>) {
-	const [canvasSize, setCanvasSize] = useState<CanvasSize | null>(null);
-	const [playing, setPlaying] = useState<boolean>(false);
-	const [loaded, setLoaded] = useState<boolean>(false);
+	const [canvasSize, setCanvasSize] = useState<CanvasSize | null>(null)
+	const [playing, setPlaying] = useState<boolean>(false)
+	const [loaded, setLoaded] = useState<boolean>(false)
 
 	const { framebuffer } = useAsciiAnimation({
 		type: "bapple",
@@ -19,52 +19,52 @@ export function useBadApple(audioRef: RefObject<HTMLAudioElement | null>) {
 		bappleNextFrame: bapple_next_frame,
 		animationSpeed: 30,
 		audioRef: audioRef,
-	});
+	})
 
 	const start_playing = () => {
 		if (!loaded) {
-			return;
+			return
 		}
 
-		const audio = audioRef.current;
+		const audio = audioRef.current
 		if (!audio) {
-			return;
+			return
 		}
 
-		audio.play();
-		setPlaying(true);
-		return;
-	};
+		audio.play()
+		setPlaying(true)
+		return
+	}
 
 	useEffect(() => {
 		const effect = async () => {
-			setCanvasSize({ width: 40, height: 30, fontSize: 1 });
-			await bapple_init();
-			setLoaded(true);
-		};
-		effect();
-	}, []);
+			setCanvasSize({ width: 40, height: 30, fontSize: 1 })
+			await bapple_init()
+			setLoaded(true)
+		}
+		effect()
+	}, [])
 
 	useEffect(() => {
 		const on_visibility_change = () => {
-			if (!audioRef.current) return;
+			if (!audioRef.current) return
 
 			if (document.visibilityState === "hidden") {
-				audioRef.current.pause();
-				return;
+				audioRef.current.pause()
+				return
 			}
 
-			audioRef.current.play();
-			return;
-		};
+			audioRef.current.play()
+			return
+		}
 
 		if (playing) {
-			document.addEventListener("visibilitychange", on_visibility_change);
+			document.addEventListener("visibilitychange", on_visibility_change)
 		}
 		return () => {
-			document.removeEventListener("visibilitychange", on_visibility_change);
-		};
-	}, [playing, audioRef]);
+			document.removeEventListener("visibilitychange", on_visibility_change)
+		}
+	}, [playing, audioRef])
 
-	return { framebuffer, playing, start_playing };
+	return { framebuffer, playing, start_playing }
 }

@@ -1,4 +1,4 @@
-import { Project } from "@/types/projects/project";
+import { Project } from "@/types/projects/project"
 
 export const projects: Project[] = [
 	{
@@ -134,4 +134,4 @@ export const projects: Project[] = [
 	// 	sourceLabel: "No link. You're already here :)",
 	// 	tags: ["NextJS", "Tailwind", "Framer Motion", "Vercel"],
 	// },
-];
+]

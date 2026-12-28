@@ -1,10 +1,10 @@
-import { AsciiDisplay } from "@/components/ascii-display";
-import { useBadApple } from "@/hooks";
-import { useRef } from "react";
+import { AsciiDisplay } from "@/components/ascii-display"
+import { useBadApple } from "@/hooks"
+import { useRef } from "react"
 
 export default function BadApple() {
-	const audioRef = useRef<HTMLAudioElement | null>(null);
-	const { framebuffer, playing, start_playing } = useBadApple(audioRef);
+	const audioRef = useRef<HTMLAudioElement | null>(null)
+	const { framebuffer, playing, start_playing } = useBadApple(audioRef)
 
 	return (
 		<>
@@ -31,5 +31,5 @@ export default function BadApple() {
 			)}
 			<audio ref={audioRef} src="/bapple.mp3" />
 		</>
-	);
+	)
 }

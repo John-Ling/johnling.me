@@ -1,17 +1,17 @@
-"use client";
-import { AnimatePresence } from "framer-motion";
-import { projects } from "@/lib/projects";
-import { ProjectCard } from "@/components/projects/";
-import { ProjectModal } from "@/components/projects/";
-import { useProjectModal } from "@/hooks";
-import { Project } from "@/types/projects/project";
+"use client"
+import { AnimatePresence } from "framer-motion"
+import { projects } from "@/lib/projects"
+import { ProjectCard } from "@/components/projects/"
+import { ProjectModal } from "@/components/projects/"
+import { useProjectModal } from "@/hooks"
+import { Project } from "@/types/projects/project"
 
 export default function ProjectsPage() {
-	const { selectedProject, modalOpened, onProjectSelect, onClose } = useProjectModal();
+	const { selectedProject, modalOpened, onProjectSelect, onClose } = useProjectModal()
 
 	const requiresBorder = (title: string) => {
-		return title.toLowerCase() === "internship project: workflow builder";
-	};
+		return title.toLowerCase() === "internship project: workflow builder"
+	}
 
 	return (
 		<>
@@ -25,9 +25,9 @@ export default function ProjectsPage() {
 				{projects.map((project: Project, i: number) => {
 					return (
 						<ProjectCard key={i} project={project} border={requiresBorder(project.title)} onSelect={onProjectSelect} />
-					);
+					)
 				})}
 			</div>
 		</>
-	);
+	)
 }

@@ -1,4 +1,4 @@
-import localFont from "next/font/local";
+import localFont from "next/font/local"
 
 export const monoAscii = localFont({
 	src: [
@@ -10,7 +10,7 @@ export const monoAscii = localFont({
 	],
 	variable: "--font-mono-ascii",
 	fallback: ["monospace"],
-});
+})
 
 export const mono = localFont({
 	src: [
@@ -22,7 +22,7 @@ export const mono = localFont({
 	],
 	variable: "--font-mono",
 	fallback: ["monospace"],
-});
+})
 
 export const serif = localFont({
 	src: [
@@ -48,7 +48,7 @@ export const serif = localFont({
 		},
 	],
 	variable: "--font-serif",
-});
+})
 
 export const header = localFont({
 	src: [
@@ -64,7 +64,7 @@ export const header = localFont({
 		// },
 	],
 	variable: "--font-header",
-});
+})
 
 export const sansSerif = localFont({
 	src: [
@@ -90,4 +90,4 @@ export const sansSerif = localFont({
 		},
 	],
 	variable: "--font-sans-serif",
-});
+})

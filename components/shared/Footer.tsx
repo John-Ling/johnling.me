@@ -1,5 +1,5 @@
 interface Props {
-	updatedOn: string;
+	updatedOn: string
 }
 
 export function Footer({ updatedOn }: Props) {
@@ -9,7 +9,7 @@ export function Footer({ updatedOn }: Props) {
  __  / / __ \/ __ \/ __ \   / /   / / __ \/ __  /
 / /_/ / /_/ / / / / / / /  / /___/ / / / / /_/ / 
 \____/\____/_/ /_/_/ /_/  /_____/_/_/ /_/\__, /  
-                                        /____/`;
+                                        /____/`
 	return (
 		<footer className="flex flex-row p-3 mt-2 mb-4 justify-between items-center border border-border border-dotted shadow-md bg-background w-11/12 lg:w-1/2  mx-auto text-sm">
 			<div className="flex w-full items-center justify-between" aria-hidden>
@@ -26,5 +26,5 @@ export function Footer({ updatedOn }: Props) {
 				</div>
 			</div>
 		</footer>
-	);
+	)
 }

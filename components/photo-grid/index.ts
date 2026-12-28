@@ -1,1 +1,1 @@
-export { PhotoGrid } from "./PhotoGrid";
+export { PhotoGrid } from "./PhotoGrid"
