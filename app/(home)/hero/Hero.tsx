@@ -1,6 +1,5 @@
 "use client"
 import { useEffect, useState } from "react"
-import { motion, stagger } from "framer-motion"
 
 import { lorenzCleanup, lorenzInit, lorenzNextFrame } from "@/components/ascii-display/animations"
 
@@ -10,16 +9,7 @@ import { HeroContactDetails } from "@/components/hero"
 import { useAsciiAnimation } from "@/hooks"
 import { CanvasSize } from "@/types/hero/CanvasSize"
 import { breakpointLarge, breakpointMedium, breakpointSmall } from "@/hooks/useMediaQuery"
-
-const container = {
-	hidden: { opacity: 0 },
-	show: {
-		opacity: 1,
-		transition: {
-			delayChildren: stagger(0.1),
-		},
-	},
-}
+import { FadeIn } from "@/components/shared"
 
 export function Hero() {
 	const [rendered, setRendered] = useState<boolean>(false)
@@ -106,18 +96,13 @@ export function Hero() {
 				</div>
 			</div>
 			{/* background ascii display */}
-			<motion.div
-				variants={container}
-				initial="hidden"
-				animate="show"
-				className="flex absolute z-0 top-0 w-full justify-center"
-			>
+			<FadeIn className="flex absolute z-0 top-0 w-full justify-center">
 				<div className="relative">
 					{rendered && !specialEnabled && (
 						<AsciiDisplay fontSize={canvasSize?.fontSize} framebuffer={lorenzFramebuffer} />
 					)}
 				</div>
-			</motion.div>
+			</FadeIn>
 		</>
 	)
 }

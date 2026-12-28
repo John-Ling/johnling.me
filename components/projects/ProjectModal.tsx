@@ -43,10 +43,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 		}
 	}, [])
 
-	const requiresBorder = (title: string) => {
-		return title.toLowerCase() === "internship project: workflow builder"
-	}
-
 	return (
 		<dialog
 			ref={dialogRef}

@@ -1,5 +1,7 @@
+"use client"
 import Link from "next/link"
 import type { BlogPost } from "@/types/blogs/blog_post"
+import { FadeIn } from "../shared"
 
 interface Props {
 	posts: BlogPost[]
@@ -43,7 +45,7 @@ export function BlogList({ posts }: Props) {
 	const sections = groupByYear(posts)
 
 	return (
-		<>
+		<FadeIn>
 			{sections.map(({ year, posts }) => (
 				<section className="mb-8" key={year}>
 					<h2 className="mb-2 text-3xl font-serif">{year}</h2>
@@ -65,6 +67,6 @@ export function BlogList({ posts }: Props) {
 					</ul>
 				</section>
 			))}
-		</>
+		</FadeIn>
 	)
 }

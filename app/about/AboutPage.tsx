@@ -1,3 +1,4 @@
+"use client"
 import { PhotoGrid } from "@/components/photo-grid"
 import { Align } from "@/components/shared"
 
