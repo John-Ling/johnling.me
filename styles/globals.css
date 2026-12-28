@@ -34,6 +34,21 @@ body {
 	background-position: center;
 }
 
+body::before {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100vh;
+	/* fallback */
+	height: 100lvh;
+	/* avoids resizing as the mobile toolbar collapses */
+	z-index: -1;
+	pointer-events: none;
+	background: url("../public/images/background.webp") center / cover no-repeat;
+}
+
 h1 {
 	font-family: var(--font-header);
 }
