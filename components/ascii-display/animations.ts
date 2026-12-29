@@ -76,7 +76,7 @@ export function lorenzInit(width: number, height: number, viewportSmall: boolean
 
 	horizontalPosition = viewportSmall ? 0.4 : 0.58
 
-	for (let i = 0; i < 1000; i++) {
+	for (let i = 0; i < 700; i++) {
 		renderLorenzPoint()
 	}
 
@@ -113,6 +113,10 @@ export function lorenzNextFrame(framebuffer: string[][], width: number, height: 
 		for (let x = 0; x < width; x++) {
 			framebuffer[y][x] = " "
 		}
+	}
+
+	if (lorenzPoints.length >= 2500) {
+		lorenzPoints.shift()
 	}
 
 	lorenzPoints.forEach((point, i) => {
