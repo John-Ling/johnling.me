@@ -2,19 +2,20 @@ import { Project } from "@/types/projects/project"
 
 export const projects: Project[] = [
 	{
-		title: "Internship Project: Workflow Builder",
+		title: "Internship Work: Workflow Builder",
 		shortDescription: "n8n-like app for automating 3D data operations",
-		description: `During Summer in 2025, I worked at a 3D scanning startup named Skand where I was involved in the development of a workflow builder intended to be used for automating spatial data workflows. Worked with hexagonal architecture and GraphQL for the first time along with a significantly more advanced codebase. I worked on both the frontend and backend, liaising with two other engineers to ensure everything was as expected.
+		description: `During Summer in 2025, I worked at a 3D scanning startup named Skand where I was involved in the development of a workflow builder intended to be used for automating repetitive workflows in the app. I primarily worked in improving the UX of the frontend and adding new backend features such as a data mapping system and evaluator.
+		 Worked with hexagonal architecture and GraphQL for the first time along with a significantly more advanced codebase. 
 
     Alongside technical work, I read up on project management via books like Shape Up and used it to better plan out my project. We tested the builder by creating a workflow to triage incoming bugs from Linear then dispatch a fix using Claude code. Last time I met my supervisor, the builder had been properly integrated as a production feature.
     `,
 		imageFolder: "internship-3",
 		sourceURL: null,
 		sourceLabel: null,
-		tags: ["GraphQL", "React", "Koa", "AWS", "MongoDB", "Tailwind", "Hatchet"],
+		tags: ["Koa", "React", "Jotai", "AWS", "MongoDB", "GraphQL", "Tailwind", "Hatchet"],
 	},
 	{
-		title: "Open Source Contribution: TablissNG Trello Widget",
+		title: "Open Source: TablissNG Trello Widget",
 		shortDescription: "Reimplementing Trello in a browser extension",
 		description: `For me, Trello takes 5 seconds to open which I felt was too much time wasted just to remind myself of what I need to do that day. In my opinion, that data should be loaded near instantly and easily accessible. I forked an open-source widget extension named TablissNG and created a widget that allowed users to authenticate with Trello then view and alter their boards, lists and cards.	
 
@@ -22,11 +23,11 @@ export const projects: Project[] = [
 		sourceURL: "https://chromewebstore.google.com/detail/tablissng/dlaogejjiafeobgofajdlkkhjlignalk",
 		sourceLabel: "Try it out",
 		imageFolder: "trello",
-		tags: ["React", "Sass", "Zustand"],
+		tags: ["React", "Zustand", "SASS"],
 	},
 	{
 		title: "Committee Work: connect3",
-		shortDescription: "Agentic platform to help students find connection at university",
+		shortDescription: "Agentic search platform for university clubs and events",
 		description: `In 2025, I did volunteer work with the Data Science club at my university to launch and maintain a platform that helps students find friends, events and clubs by aggregating information and allowing them to search via LLMs. My work was designing both the event aggregation system and implementing the events page UI, frequently communicating with designers and the project's lead. I learned a lot about interpersonal skills and working efficiently with others.
     `,
 		imageFolder: "connect3",
@@ -37,8 +38,8 @@ export const projects: Project[] = [
 	{
 		title: "LING-UX",
 		shortDescription: "Linux web terminal to showcase low-level projects",
-		description: `Spent about a week building a Linux terminal in the browser to show off my C, C++ and Rust projects. On page load, the system spins up a bash instance running in Docker then connects the user using a websocket. Turns out you can expose the raw socket for a docker container and use websockets to stream data between the socket and remote client.
-      Deployed using Dokploy on my VPS.
+		description: `
+		Spent about a week building a Linux terminal in the browser to show off my C, C++ and Rust projects. On page load, the system spins up a bash instance running in Docker then connects it with the frontend. The trick here is that you can expose a Docker container's raw socket then stream data between the container and remote client via websockets.
     `,
 		imageFolder: "lingux",
 		sourceURL: "https://terminal.johnling.me",
@@ -48,15 +49,18 @@ export const projects: Project[] = [
 
 	{
 		title: "Pseudocode Compiler",
-		shortDescription: "Scratch-built, toy compiler",
-		description: `Toy compiler built with C++ that translates pseudocode into Python. I rolled my own lexer, parser and code generator which was really interesting to study. I even added basic type checking.`,
+		shortDescription: "Toy Programming Language",
+		description: `When I studied IT in my secondary school, we had to write our programs in a statically-typed, Pascal-like pseudocode. I built a compiler (more specifically a transpiler) targeting Python because I was curious about using it as an actual language. I created my own lexer, parser, code generator and type checker, all of which were really interesting to study.
+	
+		I also published a VSCode extension for syntax highlighting. Somehow, over 200 people have downloaded it.
+		`,
 		imageFolder: "compiler",
 		sourceURL: "https://github.com/John-Ling/Pseudocode-Compiler",
 		sourceLabel: "GitHub",
 		tags: ["C++", "Make"],
 	},
 	{
-		title: "Internship Project: Annual Report RAG System",
+		title: "Internship Work: Annual Report RAG System",
 		shortDescription: "RAG system for over 100 companies",
 		description: `At the first company I worked at, my problem was that officers found it difficult to query specific information across multiple annual reports for companies. To solve this, my project was a building RAG web app for querying 100 large Malaysian companies along with a Python ingestion pipeline to gather and process the data.`,
 		imageFolder: "internship-1",
@@ -65,9 +69,11 @@ export const projects: Project[] = [
 		tags: ["MySQL", "React", "Flask", "Langchain", "Sass"],
 	},
 	{
-		title: "rot",
+		title: "ROT",
 		shortDescription: "67 Programming Language",
-		description: `I got bored during a club meeting so I wrote an interpreter for a Brainfuck-like language in Rust using variations of 67 as operators. I later added support for generating x86-64 assembly. I'd target LLVM IR but it deserves better than to be used in this farcical stain of a project.`,
+		description: `I got bored during a club meeting so I wrote an interpreter for a Brainfuck-like language in Rust using variations of 67 as operators. I later added support for generating x86-64 assembly. 
+
+		I'll add support for either ARM or LLVM IR in the future.`,
 		imageFolder: "rot",
 		sourceURL: "https://github.com/John-Ling/rot",
 		sourceLabel: "GitHub",
@@ -108,9 +114,7 @@ export const projects: Project[] = [
 	{
 		title: "Cameraman",
 		shortDescription: "Real-time tracking using OpenCV and motors",
-		description: `Uses microcontrollers,  motors, OpenCV and a 3D printed case I designed to track and follow a face in real-time. Filmed by Apple to promote their distinguished schools program. 
-
-      Initially, I used simple haarcascades initially then transitioned to using a more robust Caffe model. I also trialed Intel OpenVINO for better performance.`,
+		description: `Uses microcontrollers,  motors, OpenCV and a 3D printed case I designed to track and follow a face in real-time. I used simple haarcascades initially then transitioned to using a more robust Caffe model. I also trialed Intel OpenVINO for better performance.`,
 		sourceURL: "https://github.com/John-Ling/Cameraman",
 		sourceLabel: "GitHub",
 		imageFolder: "cameraman",

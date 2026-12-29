@@ -30,7 +30,6 @@ export function useAsciiAnimation(props: AsciiAnimationProps) {
 	const ANIMATION_SPEED = props.animationSpeed ?? 30
 	const animationRequestID = useRef<number>(0)
 	const viewportSmall = breakpointSmall()
-	console.log(viewportSmall)
 
 	const [framebuffer, setFramebuffer] = useState<Canvas>(
 		Array(props.size?.height)

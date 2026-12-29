@@ -11,7 +11,7 @@ export function HeroContactDetails() {
 					href="https://github.com/John-Ling/"
 					target="_blank"
 					rel="noopener noreferrer"
-					className="icon-link link flex items-center gap-2 font-serif text-sm"
+					className="icon-link link flex items-center gap-2 font-sans text-sm"
 				>
 					GitHub
 				</a>
@@ -20,7 +20,7 @@ export function HeroContactDetails() {
 					href="https://www.linkedin.com/in/john-ling-721721243/"
 					target="_blank"
 					rel="noopener noreferrer"
-					className="icon-link link flex items-center gap-2 font-serif text-sm"
+					className="icon-link link flex items-center gap-2 font-sans text-sm"
 				>
 					LinkedIn
 				</a>
@@ -28,7 +28,7 @@ export function HeroContactDetails() {
 					href="https://drive.google.com/file/d/1xodmO2pz3MbT2dL2JpKiwFI51_W9tg6Z/view?usp=sharing"
 					target="_blank"
 					rel="noopener noreferrer"
-					className="icon-link link flex items-center gap-2 font-serif text-sm"
+					className="icon-link link flex items-center gap-2 font-sans text-sm"
 				>
 					Resume
 				</a>

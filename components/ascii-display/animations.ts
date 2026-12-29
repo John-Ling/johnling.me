@@ -64,14 +64,58 @@ const sigma = 10
 const rho = 29
 const beta = 8 / 3
 const dt = 0.01
-const scale = 3.9
 
 let lorenzPoints: LorenzPoint[] = []
 const lorenzChars = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 let horizontalPosition = 1 / 2
 
+// Vertical scale applied to y when projecting to framebuffer rows. Matches
+// `scale * 0.21` in lorenzNextFrame.
+const VERTICAL_SCALE = 5.1 * 0.21
+
+// Most-negative y the Lorenz trajectory reaches for these fixed parameters,
+// computed once so the text can be anchored to the attractor's lowest point
+// without measuring the rendered canvas. Uses the same constants and initial
+// point as lorenzInit/renderLorenzPoint so the result matches the animation.
+function lorenzMinY() {
+	let x = 0.1
+	let y = 0
+	let z = 0
+	let minY = Infinity
+
+	for (let i = 0; i < 20000; i++) {
+		const dx = sigma * (y - x) * dt
+		const dy = (x * (rho - z) - y) * dt
+		const dz = (x * y - beta * z) * dt
+		x += dx
+		y += dy
+		z += dz
+
+		if (y < minY) {
+			minY = y
+		}
+	}
+
+	return minY
+}
+
+const LORENZ_MIN_Y = lorenzMinY()
+
+/**
+ *   yp = floor(-y * 5.1 * 0.21 + offsetY), offsetY = height * horizontalPosition + 2
+ * so the maximum yp is floor(-minY * VERTICAL_SCALE + offsetY).
+ */
+export function lorenzBottomRow(height: number, viewportSmall: boolean) {
+	const offsetY = height * (viewportSmall ? 0.4 : 0.58) + 2
+	const bottomRow = Math.floor(-LORENZ_MIN_Y * VERTICAL_SCALE + offsetY)
+	return Math.max(0, Math.min(height - 1, bottomRow))
+}
+
 export function lorenzInit(width: number, height: number, viewportSmall: boolean) {
+	console.log(width, height)
+	const scale = 5
+	console.log(scale)
 	lorenzPoints = [{ x: 0.1, y: 0, z: 0, char: lorenzChars[lorenzChars.length - 1] }]
 
 	horizontalPosition = viewportSmall ? 0.4 : 0.58
@@ -119,11 +163,12 @@ export function lorenzNextFrame(framebuffer: string[][], width: number, height: 
 		lorenzPoints.shift()
 	}
 
+	const scale = 5.1
 	lorenzPoints.forEach((point, i) => {
 		const offsetX = width / 2
-		const offsetY = height * horizontalPosition
+		const offsetY = height * horizontalPosition + 2
 		const xp = Math.floor(point.x * scale + offsetX)
-		const yp = Math.floor(-point.y * scale * 0.25 + offsetY)
+		const yp = Math.floor(-point.y * scale * 0.21 + offsetY)
 
 		if (xp >= 0 && xp < width && yp >= 0 && yp < height) {
 			const renderChar = lorenzChars[Math.floor((i / lorenzPoints.length) * lorenzChars.length)]

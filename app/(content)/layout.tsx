@@ -1,15 +1,14 @@
-import { Footer } from "@/components/shared"
-import { Align } from "@/components/shared"
-import { getUpdatedOn } from "@/lib/updated"
-export default async function ContentLayout({
+import { Navbar } from "@/components/shared"
+
+export default async function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode
 }>) {
 	return (
 		<>
-			<Align>{children}</Align>
-			<Footer updatedOn={await getUpdatedOn()} />
+			<Navbar />
+			<main className="max-w-[1920px]">{children}</main>
 		</>
 	)
 }

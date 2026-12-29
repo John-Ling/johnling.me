@@ -1,6 +1,8 @@
 "use client"
 import { useEffect, useRef } from "react"
 
+import { charHeightPx, charWidthPx } from "./geometry"
+
 interface AsciiDisplayProps {
 	framebuffer?: string[][]
 	fontSize?: number // measured in rem
@@ -22,12 +24,12 @@ export function AsciiDisplay({ framebuffer, fontSize }: AsciiDisplayProps) {
 		const fontSizeInPixels = fontSize * 16
 		const dpr = window.devicePixelRatio || 1
 
-		const characterWidth = fontSizeInPixels * 0.6 // 0.6 = monospace aspect ratio
-		const characterHeight = fontSizeInPixels + 3
+		const characterWidth = charWidthPx(fontSize)
+		const characterHeight = charHeightPx(fontSize)
 		const canvasWidth = characterWidth * framebuffer[0].length
 		const canvasHeight = characterHeight * framebuffer.length
 
-		const fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-mono-ascii") || "monospace"
+		const fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-mono") || "monospace"
 
 		const render = () => {
 			const ctx = canvas.getContext("2d")
@@ -43,7 +45,7 @@ export function AsciiDisplay({ framebuffer, fontSize }: AsciiDisplayProps) {
 			canvas.style.height = `${canvasHeight}px`
 
 			ctx.scale(dpr, dpr)
-			ctx.fillStyle = "#000000"
+			ctx.fillStyle = "#808080"
 			ctx.font = `${fontSizeInPixels}px ${fontFamily}`
 
 			for (let i = 0; i < framebuffer.length; i++) {

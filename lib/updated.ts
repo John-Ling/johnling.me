@@ -9,5 +9,10 @@ export async function getUpdatedOn(): Promise<string> {
 
 	const response = await res.json()
 	const isoDate: Date = new Date(response[0].commit.author.date)
-	return Math.floor(isoDate.getTime() / 1000).toString()
+
+	return isoDate.toLocaleString("en-US", {
+		year: "numeric",
+		month: "long",
+		day: "numeric",
+	})
 }

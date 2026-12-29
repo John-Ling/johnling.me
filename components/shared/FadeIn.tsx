@@ -5,7 +5,7 @@ const container = {
 	show: {
 		opacity: 1,
 		transition: {
-			delayChildren: stagger(0.1),
+			delayChildren: stagger(0.075),
 		},
 	},
 }
@@ -17,13 +17,7 @@ interface Props {
 
 export function FadeIn({ className = "", children }: Props) {
 	return (
-		<motion.div
-			variants={container}
-			initial="hidden"
-			animate="show"
-			// exit={{ opacity: 0 }}
-			className={className}
-		>
+		<motion.div variants={container} initial="hidden" animate="show" exit={{ opacity: 0 }} className={className}>
 			{children}
 		</motion.div>
 	)
